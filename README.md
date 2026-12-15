@@ -49,6 +49,43 @@ SEASONAL_SPIRIT_END=12-26
 
 Or edit `config/seasonal-spirit.php` after publishing.
 
+### Effects
+
+Individual effects can be toggled under `defaults.effects` (or overridden per preset in `presets.<name>.effects`):
+
+| Key | Description |
+| --- | --- |
+| `santaHat` | Santa hat anchored to `[data-seasonal-anchor="logo"]` |
+| `snowfall` | Multi-glyph, multi-size falling snowflakes with depth and drift |
+| `festiveLights` | Scalloped garland of color-changing, glowing LED lights along `[data-seasonal-anchor="header"]` |
+| `reindeerPeek` | Peeking reindeer at the bottom-left; click to toggle Rudolph's glowing red nose |
+| `snowGlobe` | Bottom-left snow globe; click to shake the page with a frosty vignette and snowfall burst |
+| `sleigh` | Animated 3-reindeer flying sleigh with waving Santa & stardust at random intervals; click once to pause and show `"Ho Ho Ho!"` |
+| `sleighTrigger` | Optional top-right test button to launch the flying sleigh on demand |
+| `treeLights` | Compact corner Christmas tree with a random 15–20s full-page starry night tree showcase (also opens on click, dismissible via `×` or `Esc`) |
+| `hiddenGift` | Bottom-left gift button (or `[data-seasonal-anchor="gift"]`) that opens a holiday greeting |
+| `cornerOrnament` | Hanging ornament in the top-right corner |
+| `starSparkle` | Bottom-right star button that sparkles and opens the greeting |
+| `christmasCountdown` | Top-right `"X days until Christmas"` pill |
+| `secretSequence` | Typing `jingle` triggers the greeting and a snowfall burst |
+
+### Rate Limits
+
+Interactive gimmicks include configurable per-effect cooldowns (in milliseconds) under `defaults.rateLimits` in `config/seasonal-spirit.php` (set any value to `0` to disable):
+
+```php
+'rateLimits' => [
+    'toggle' => 300,
+    'hiddenGift' => 500,
+    'reindeerPeek' => 400,
+    'starSparkle' => 800,
+    'snowGlobe' => 2500,
+    'sleigh' => 6500,
+    'treeLights' => 400,
+    'secretSequence' => 4000,
+],
+```
+
 ## License
 
 MIT

@@ -671,28 +671,43 @@ export class SeasonalSpirit {
             const sleigh = button(MESSAGES[this.options.locale].sleigh, 'ss-flying-sleigh', 'sleighFlying');
             sleigh.style.top = `${58 + Math.round(Math.random() * 90)}px`;
             let bubbleTimer = null;
+            let spoken = false;
+            let removeTimer = null;
+            const scheduleRemove = (ms) => {
+                if (removeTimer)
+                    clearTimeout(removeTimer);
+                removeTimer = window.setTimeout(() => {
+                    if (bubbleTimer)
+                        clearTimeout(bubbleTimer);
+                    sleigh.remove();
+                    if (activeSleigh === sleigh)
+                        activeSleigh = null;
+                }, ms);
+            };
+            const launchedAt = Date.now();
             sleigh.addEventListener('click', () => {
-                if (!this.canTrigger('sleigh'))
+                if (spoken || !this.canTrigger('sleigh'))
                     return;
-                sleigh.querySelector('.ss-sleigh-bubble')?.remove();
+                spoken = true;
+                sleigh.disabled = true;
+                sleigh.classList.add('ss-sleigh-paused', 'ss-sleigh-spoken');
                 const bubble = el('span', 'ss-sleigh-bubble');
                 bubble.textContent = 'Ho Ho Ho!';
                 sleigh.append(bubble);
-                if (bubbleTimer)
-                    clearTimeout(bubbleTimer);
-                bubbleTimer = window.setTimeout(() => bubble.remove(), 2200);
+                const elapsed = Date.now() - launchedAt;
+                const remaining = Math.max(0, 9000 - elapsed);
+                scheduleRemove(remaining + 2200);
+                bubbleTimer = window.setTimeout(() => {
+                    bubble.remove();
+                    sleigh.classList.remove('ss-sleigh-paused');
+                }, 2200);
                 this.emit('easter-egg', { effect: 'sleigh', speech: 'Ho Ho Ho!' });
             });
             activeSleigh = this.append(sleigh);
-            const removeTimer = window.setTimeout(() => {
-                if (bubbleTimer)
-                    clearTimeout(bubbleTimer);
-                sleigh.remove();
-                if (activeSleigh === sleigh)
-                    activeSleigh = null;
-            }, 9000);
+            scheduleRemove(9000);
             this.cleanup(() => {
-                clearTimeout(removeTimer);
+                if (removeTimer)
+                    clearTimeout(removeTimer);
                 if (bubbleTimer)
                     clearTimeout(bubbleTimer);
             });

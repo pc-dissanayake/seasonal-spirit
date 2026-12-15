@@ -251,6 +251,8 @@
   filter: drop-shadow(0 6px 12px rgba(34, 42, 39, .16));
   animation: ss-sleigh-flight 8.8s cubic-bezier(.35,.05,.65,.95) 1 both;
 }
+.ss-flying-sleigh.ss-sleigh-paused { animation-play-state: paused; }
+.ss-flying-sleigh.ss-sleigh-spoken { pointer-events: none; cursor: default; }
 .ss-sleigh-bubble {
   position: absolute; top: -24px; left: 18px;
   padding: 5px 11px; border-radius: 14px;

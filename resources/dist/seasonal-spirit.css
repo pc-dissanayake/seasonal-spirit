@@ -205,8 +205,14 @@
   100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor) brightness(1.25); }
 }
 @keyframes ss-tree-star-glow {
-  0% { filter: drop-shadow(0 0 2px #ffd447); transform: scale(.96); }
-  100% { filter: drop-shadow(0 0 8px #ffd447); transform: scale(1.06); }
+  0% {
+    filter: drop-shadow(0 0 6px #fff3b0) drop-shadow(0 0 14px #ffd447) drop-shadow(0 0 26px rgba(255, 212, 71, .75));
+    transform: scale(.97);
+  }
+  100% {
+    filter: drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 26px #ffd447) drop-shadow(0 0 46px rgba(255, 196, 46, .95));
+    transform: scale(1.1);
+  }
 }
 .ss-tree-stage {
   position: fixed; inset: 0; z-index: 5; pointer-events: auto;

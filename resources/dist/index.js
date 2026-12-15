@@ -1,0 +1,602 @@
+/**
+ * Seasonal Spirit — dependency-free, framework-neutral seasonal UI enhancements.
+ * The Christmas theme is intentionally static, silent and respectful by default.
+ * Copyright (c) 2026 Seasonal Spirit contributors. MIT License.
+ */
+export const CHRISTMAS_WINDOW = Object.freeze({ start: '12-10', end: '12-26' });
+const EFFECTS = [
+    'santaHat', 'snowfall', 'hiddenGift', 'reindeerPeek', 'festiveLights',
+    'cornerOrnament', 'starSparkle', 'snowGlobe', 'christmasCountdown',
+    'sleigh', 'treeLights', 'secretSequence'
+];
+export const PRESETS = {
+    minimal: {
+        santaHat: false, snowfall: false, hiddenGift: true, reindeerPeek: false,
+        festiveLights: false, cornerOrnament: true, starSparkle: false,
+        snowGlobe: false, christmasCountdown: false, sleigh: false,
+        treeLights: false, secretSequence: false
+    },
+    dashboard: {
+        santaHat: true, snowfall: false, hiddenGift: true, reindeerPeek: false,
+        festiveLights: false, cornerOrnament: false, starSparkle: false,
+        snowGlobe: false, christmasCountdown: false, sleigh: false,
+        treeLights: false, secretSequence: false
+    },
+    admin: {
+        santaHat: false, snowfall: false, hiddenGift: true, reindeerPeek: false,
+        festiveLights: false, cornerOrnament: false, starSparkle: false,
+        snowGlobe: false, christmasCountdown: false, sleigh: false,
+        treeLights: false, secretSequence: false
+    },
+    public: {
+        santaHat: true, snowfall: true, hiddenGift: true, reindeerPeek: true,
+        festiveLights: true, cornerOrnament: true, starSparkle: true,
+        snowGlobe: false, christmasCountdown: true, sleigh: false,
+        treeLights: false, secretSequence: true
+    },
+    festive: {
+        santaHat: true, snowfall: true, hiddenGift: true, reindeerPeek: true,
+        festiveLights: true, cornerOrnament: true, starSparkle: true,
+        snowGlobe: true, christmasCountdown: true, sleigh: true,
+        treeLights: true, secretSequence: true
+    }
+};
+const DEFAULTS = {
+    enabled: true,
+    schedule: { ...CHRISTMAS_WINDOW, timezone: 'Asia/Colombo' },
+    intensity: 'low',
+    locale: 'en',
+    greeting: '',
+    zIndex: 40,
+    anchors: {
+        logo: '[data-seasonal-anchor="logo"]',
+        header: '[data-seasonal-anchor="header"]',
+        gift: '[data-seasonal-anchor="gift"]'
+    },
+    includeRoutes: [],
+    excludeRoutes: ['/payments/*', '/patients/*', '/applications/*'],
+    accessibility: { respectReducedMotion: true, allowUserDisable: true },
+    preferences: { storage: 'local', key: 'seasonal-spirit:enabled' },
+    secret: { sequence: 'jingle' }
+};
+const MESSAGES = {
+    en: { greeting: 'Wishing you a peaceful and joyful holiday season!',
+        gift: 'A little seasonal surprise', close: 'Close greeting',
+        hide: 'Hide seasonal decorations', show: 'Show seasonal decorations',
+        star: 'Discover a Christmas surprise', globe: 'Shake the snow globe',
+        tree: 'Toggle Christmas tree lights', sleigh: 'Send Santa on his way',
+        days: (n) => `${n} ${n === 1 ? 'day' : 'days'} until Christmas`,
+        today: 'Merry Christmas!', later: 'Season’s greetings!' },
+    si: { greeting: 'ඔබට සාමය සහ සතුට පිරි සුබ නත්තලක් වේවා!',
+        gift: 'පුංචි නත්තල් තෑග්ගක්', close: 'පණිවිඩය වසන්න',
+        hide: 'සැරසිලි සඟවන්න', show: 'සැරසිලි පෙන්වන්න',
+        star: 'නත්තල් පුදුමයක්', globe: 'හිම ගෝලය සොලවන්න',
+        tree: 'නත්තල් ගසේ විදුලි පහන්', sleigh: 'සැන්ටා යවන්න',
+        days: (n) => `නත්තලට තව දින ${n}යි`,
+        today: 'සුබ නත්තලක්!', later: 'සුබ පැතුම්!' },
+    ta: { greeting: 'உங்களுக்கு அமைதியும் மகிழ்ச்சியும் நிறைந்த கிறிஸ்துமஸ் வாழ்த்துகள்!',
+        gift: 'ஒரு சிறிய பண்டிகைப் பரிசு', close: 'வாழ்த்தை மூடு',
+        hide: 'அலங்காரங்களை மறை', show: 'அலங்காரங்களை காட்டு',
+        star: 'கிறிஸ்துமஸ் ஆச்சரியம்', globe: 'பனிக் கோளத்தை அசை',
+        tree: 'கிறிஸ்துமஸ் விளக்குகள்', sleigh: 'சாண்டாவை அனுப்பு',
+        days: (n) => `கிறிஸ்துமஸுக்கு இன்னும் ${n} நாட்கள்`,
+        today: 'இனிய கிறிஸ்துமஸ்!', later: 'பண்டிகை நல்வாழ்த்துகள்!' }
+};
+/** All day-of-year comparisons use the visitor-configured IANA timezone. */
+export function calendarDay(now, timezone) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone, month: '2-digit', day: '2-digit'
+    }).formatToParts(now);
+    const month = parts.find((p) => p.type === 'month')?.value ?? '01';
+    const day = parts.find((p) => p.type === 'day')?.value ?? '01';
+    return `${month}-${day}`;
+}
+/** An immutable Christmas-only gate. Callers cannot extend or bypass the window. */
+export function isWithinSchedule(schedule, now = new Date()) {
+    if (!schedule)
+        return false;
+    let today;
+    try {
+        today = calendarDay(now, schedule.timezone ?? 'Asia/Colombo');
+    }
+    catch {
+        return false;
+    } // Invalid IANA timezone: fail closed.
+    return today >= CHRISTMAS_WINDOW.start && today <= CHRISTMAS_WINDOW.end;
+}
+/** Find the next midnight in a given IANA timezone, including DST transitions. */
+export function millisecondsUntilNextLocalDay(now, timezone) {
+    const today = calendarDay(now, timezone);
+    let lo = 0;
+    let hi = 36 * 60 * 60 * 1000; // A local calendar day is never this long in practice.
+    while (hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (calendarDay(new Date(now.getTime() + mid), timezone) === today)
+            lo = mid;
+        else
+            hi = mid;
+    }
+    return Math.max(1, hi);
+}
+function matchesPath(pattern, path) {
+    const escaped = pattern.replace(/[|\\{}()[\]^$+?.]/g, '\\$&').replace(/\*/g, '.*');
+    return new RegExp(`^${escaped}$`).test(path);
+}
+export function isRouteAllowed(path, include = [], exclude = []) {
+    if (exclude.some((pattern) => matchesPath(pattern, path)))
+        return false;
+    return include.length === 0 || include.some((pattern) => matchesPath(pattern, path));
+}
+export function resolveOptions(options = {}) {
+    const preset = options.preset && Object.prototype.hasOwnProperty.call(PRESETS, options.preset)
+        ? options.preset : 'minimal';
+    const locale = options.locale && Object.prototype.hasOwnProperty.call(MESSAGES, options.locale)
+        ? options.locale : 'en';
+    const effects = { ...PRESETS[preset] };
+    for (const key of EFFECTS) {
+        if (typeof options.effects?.[key] === 'boolean')
+            effects[key] = options.effects[key];
+    }
+    return {
+        ...DEFAULTS,
+        ...options,
+        // Fixed seasonal window always wins, including over runtime JSON fields.
+        schedule: { ...CHRISTMAS_WINDOW, timezone: options.timezone ?? DEFAULTS.schedule.timezone },
+        preset,
+        locale,
+        effects,
+        anchors: { ...DEFAULTS.anchors, ...options.anchors },
+        accessibility: { ...DEFAULTS.accessibility, ...options.accessibility },
+        preferences: { ...DEFAULTS.preferences, ...options.preferences },
+        secret: { ...DEFAULTS.secret, ...options.secret },
+        includeRoutes: options.includeRoutes ?? [...DEFAULTS.includeRoutes],
+        excludeRoutes: options.excludeRoutes ?? [...DEFAULTS.excludeRoutes]
+    };
+}
+// Original, self-contained SVG artwork; no fonts, images or third-party calls required.
+const SVG = {
+    hat: `<svg viewBox="0 0 64 58" aria-hidden="true"><path d="M12 41c8-22 17-31 32-35 7 9 8 17 6 29" fill="#c73543"/><path d="M45 7c-1 11-9 14-19 16" fill="none" stroke="#a91c2d" stroke-width="3"/><path d="M9 38c14-3 29-4 44-2 6 1 6 9 0 11-16-2-31-1-43 2-7 1-8-9-1-11Z" fill="#fff5e9" stroke="#e8e5e0" stroke-width="2"/><circle cx="49" cy="35" r="8" fill="#fff5e9" stroke="#e8e5e0" stroke-width="2"/></svg>`,
+    gift: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="26" width="46" height="29" rx="5" fill="#b93242"/><rect x="6" y="21" width="52" height="11" rx="3" fill="#db4957"/><path d="M28 21v34h9V21" fill="#e5b453"/><path d="M32 21c-9-3-15-8-12-13 4-7 13 0 12 13Zm1 0c9-3 15-8 12-13-4-7-13 0-12 13Z" fill="none" stroke="#e5b453" stroke-width="5" stroke-linejoin="round"/></svg>`,
+    ornament: `<svg viewBox="0 0 64 92" aria-hidden="true"><path d="M32 0v21" stroke="#d6b47b" stroke-width="2"/><rect x="26" y="19" width="12" height="10" rx="2" fill="#b89559"/><circle cx="32" cy="54" r="25" fill="#a72e3c"/><path d="M16 44c3-8 9-13 16-15" stroke="#e88e92" stroke-width="5" opacity=".7" stroke-linecap="round" fill="none"/><path d="M18 67c10 8 21 10 32 0" stroke="#d8aa63" stroke-width="2" fill="none" opacity=".7"/></svg>`,
+    snowflake: `<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 3v30M3 18h30M7.4 7.4l21.2 21.2M28.6 7.4 7.4 28.6"/><path d="m13 8 5 4 5-4m-10 20 5-4 5 4M8 13l4 5-4 5m16-10-4 5 4 5"/></svg>`,
+    star: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 4 8 18 20 2-15 14 4 20-17-10-17 10 4-20L4 24l20-2Z" fill="#e0ad4d" stroke="#b88230" stroke-width="2"/><path d="M32 13v30" stroke="#f8de9b" stroke-width="2"/></svg>`,
+    reindeer: `<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M27 45 12 18M27 36 6 29M61 45l15-27M61 36l21-7" stroke="#9c673f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M24 38c-4 4-8 11-7 23 0 20 13 31 28 31s28-11 28-31c1-12-3-19-7-23Z" fill="#b98255"/><path d="m22 50-13-7c-3 14 2 21 14 20m44-13 13-7c3 14-2 21-14 20" fill="#a86f46"/><ellipse cx="45" cy="73" rx="9" ry="7" fill="#c83a45"/><circle cx="34" cy="59" r="3" fill="#332921"/><circle cx="56" cy="59" r="3" fill="#332921"/></svg>`,
+    globe: `<svg viewBox="0 0 64 74" aria-hidden="true"><circle cx="32" cy="30" r="27" fill="#e7f4fa" stroke="#8ab8c8" stroke-width="3"/><path d="M8 40 23 25l10 12 9-7 15 12" stroke="#92c0be" stroke-width="4" fill="none"/><circle cx="19" cy="20" r="3" fill="#fff"/><circle cx="43" cy="17" r="3" fill="#fff"/><circle cx="38" cy="44" r="2.5" fill="#fff"/><path d="M15 57h34l5 13H10Z" fill="#a12d40"/><path d="M12 67h40" stroke="#d5b061" stroke-width="3"/></svg>`,
+    tree: `<svg viewBox="0 0 64 82" aria-hidden="true"><path d="M28 61h8v17h-8Z" fill="#95623c"/><path d="m32 4 21 29H42l17 26H5l17-26H11Z" fill="#237a58"/><circle class="ss-tree-light" cx="32" cy="22" r="3.5" fill="#f5dc72"/><circle class="ss-tree-light" cx="22" cy="41" r="3.5" fill="#f6a6ac"/><circle class="ss-tree-light" cx="40" cy="43" r="3.5" fill="#c9e5ff"/><circle class="ss-tree-light" cx="32" cy="55" r="3.5" fill="#f5dc72"/><path d="m32 1 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#dfb85f"/></svg>`,
+    sleigh: `<svg viewBox="0 0 130 65" aria-hidden="true"><path d="M28 39h75c-3 17-14 21-35 21H38Z" fill="#bd3647"/><path d="M17 49q3 14 19 14h72q8 0 9-10M15 55h98" stroke="#d8b15c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 38V19h36v19" fill="#c43b4d"/><path d="M55 17Q68 0 82 17" fill="#f8f1e3"/><circle cx="93" cy="24" r="8" fill="#f3e1cb"/><path d="M85 14 94 3l10 12" fill="#c43b4d"/><circle cx="105" cy="12" r="4" fill="#f7f0e4"/></svg>`
+};
+function icon(name) {
+    const element = document.createElement('span');
+    element.className = `ss-art ss-art-${name}`;
+    element.innerHTML = SVG[name]; // Trusted constant artwork only, never user-supplied markup.
+    return element;
+}
+function el(tag, className) {
+    const result = document.createElement(tag);
+    result.className = className;
+    return result;
+}
+function button(label, className, artwork) {
+    const result = el('button', className);
+    result.type = 'button';
+    result.setAttribute('aria-label', label);
+    result.title = label;
+    result.append(icon(artwork));
+    return result;
+}
+function nearestTextInput(target) {
+    return target instanceof Element && !!target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]');
+}
+function dayUntilChristmas(now, timezone) {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    const parts = formatter.formatToParts(now);
+    const year = Number(parts.find((p) => p.type === 'year')?.value);
+    const month = Number(parts.find((p) => p.type === 'month')?.value);
+    const day = Number(parts.find((p) => p.type === 'day')?.value);
+    return Math.round((Date.UTC(year, 11, 25) - Date.UTC(year, month - 1, day)) / 86400000);
+}
+/** API does not touch application data, change inputs or make network requests. */
+export class SeasonalSpirit {
+    constructor(options = {}) {
+        this.layer = null;
+        this.cleanups = [];
+        this.media = null;
+        this.userEnabled = null;
+        this.mounted = false;
+        this.greetingCleanup = null;
+        this.seasonTimer = null;
+        this.reRender = () => { this.render(); };
+        this.onVisibilityChange = () => {
+            if (!document.hidden)
+                this.render();
+        };
+        this.source = options;
+        this.options = resolveOptions(options);
+    }
+    getConfig() { return resolveOptions(this.source); }
+    getEnabled() { return this.userEnabled ?? this.options.enabled; }
+    mount() {
+        if (this.mounted || typeof window === 'undefined' || typeof document === 'undefined')
+            return this;
+        this.mounted = true;
+        this.userEnabled = this.readPreference();
+        this.layer = el('div', 'ss-layer');
+        this.layer.dataset.seasonalSpiritLayer = 'true';
+        this.layer.style.setProperty('--ss-z', String(this.options.zIndex));
+        document.body.append(this.layer);
+        if (typeof window.matchMedia === 'function') {
+            this.media = window.matchMedia('(prefers-reduced-motion: reduce)');
+            this.media.addEventListener?.('change', this.reRender);
+        }
+        window.addEventListener('popstate', this.reRender);
+        window.addEventListener('focus', this.reRender);
+        document.addEventListener('visibilitychange', this.onVisibilityChange);
+        this.render();
+        return this;
+    }
+    planNextDateCheck() {
+        if (this.seasonTimer !== null)
+            window.clearTimeout(this.seasonTimer);
+        try {
+            const remaining = millisecondsUntilNextLocalDay(new Date(), this.options.schedule.timezone);
+            this.seasonTimer = window.setTimeout(() => this.render(), remaining);
+        }
+        catch {
+            // Unknown timezone: no effects are displayed, but retry when foregrounded.
+            this.seasonTimer = null;
+        }
+    }
+    update(options) {
+        this.source = {
+            ...this.source, ...options,
+            effects: { ...this.source.effects, ...options.effects },
+            anchors: { ...this.source.anchors, ...options.anchors },
+            accessibility: { ...this.source.accessibility, ...options.accessibility },
+            preferences: { ...this.source.preferences, ...options.preferences },
+            secret: { ...this.source.secret, ...options.secret }
+        };
+        this.options = resolveOptions(this.source);
+        this.layer?.style.setProperty('--ss-z', String(this.options.zIndex));
+        this.render();
+        return this;
+    }
+    setEnabled(enabled, persist = true) {
+        this.userEnabled = enabled;
+        if (persist)
+            this.storePreference(enabled);
+        this.emit('toggle', { enabled });
+        this.render();
+        return this;
+    }
+    enable() { return this.setEnabled(true); }
+    disable() { return this.setEnabled(false); }
+    destroy() {
+        if (!this.mounted)
+            return;
+        this.clear();
+        this.media?.removeEventListener?.('change', this.reRender);
+        window.removeEventListener('popstate', this.reRender);
+        window.removeEventListener('focus', this.reRender);
+        document.removeEventListener('visibilitychange', this.onVisibilityChange);
+        if (this.seasonTimer !== null)
+            window.clearTimeout(this.seasonTimer);
+        this.seasonTimer = null;
+        this.media = null;
+        this.layer?.remove();
+        this.layer = null;
+        this.mounted = false;
+    }
+    storage() {
+        try {
+            if (typeof window === 'undefined')
+                return null;
+            const mode = this.options.preferences.storage;
+            if (mode === 'local')
+                return window.localStorage;
+            if (mode === 'session')
+                return window.sessionStorage;
+        }
+        catch { /* Storage may be forbidden by browser policy. */ }
+        return null;
+    }
+    readPreference() {
+        try {
+            const value = this.storage()?.getItem(this.options.preferences.key);
+            return value === 'false' ? false : value === 'true' ? true : null;
+        }
+        catch {
+            return null;
+        }
+    }
+    storePreference(enabled) {
+        try {
+            this.storage()?.setItem(this.options.preferences.key, String(enabled));
+        }
+        catch { /* Gracefully fall back to per-page preference. */ }
+    }
+    cleanup(action) { this.cleanups.push(action); }
+    clear() {
+        this.greetingCleanup?.();
+        this.greetingCleanup = null;
+        for (const fn of this.cleanups.splice(0).reverse())
+            fn();
+        this.layer?.replaceChildren();
+    }
+    reducedMotion() {
+        return this.options.accessibility.respectReducedMotion && !!this.media?.matches;
+    }
+    emit(name, detail = {}) {
+        document.dispatchEvent(new CustomEvent(`seasonal-spirit:${name}`, { detail }));
+    }
+    append(node) {
+        this.layer?.append(node);
+        return node;
+    }
+    anchor(selector) {
+        try {
+            return document.querySelector(selector);
+        }
+        catch {
+            return null;
+        } // Invalid selectors disable only their own effect.
+    }
+    positionAt(selector, node, offsetX = 0, offsetY = 0) {
+        const target = this.anchor(selector);
+        if (!target)
+            return false;
+        const place = () => {
+            const rect = target.getBoundingClientRect();
+            const visible = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+            node.hidden = !visible;
+            if (!visible)
+                return;
+            node.style.left = `${Math.max(0, rect.right + offsetX)}px`;
+            node.style.top = `${Math.max(0, rect.top + offsetY)}px`;
+        };
+        place();
+        window.addEventListener('scroll', place, true);
+        window.addEventListener('resize', place);
+        this.cleanup(() => {
+            window.removeEventListener('scroll', place, true);
+            window.removeEventListener('resize', place);
+        });
+        return true;
+    }
+    render() {
+        if (!this.layer)
+            return;
+        this.planNextDateCheck();
+        this.clear();
+        const options = this.options;
+        const onPage = isRouteAllowed(window.location.pathname, options.includeRoutes, options.excludeRoutes);
+        const inSeason = isWithinSchedule(options.schedule);
+        if (!onPage || !inSeason)
+            return;
+        const enabled = this.getEnabled();
+        const messages = MESSAGES[options.locale];
+        this.layer.dataset.intensity = options.intensity;
+        this.layer.dataset.motion = this.reducedMotion() ? 'reduced' : 'normal';
+        if (options.accessibility.allowUserDisable) {
+            const toggle = button(enabled ? messages.hide : messages.show, 'ss-toggle', 'snowflake');
+            toggle.setAttribute('aria-pressed', String(enabled));
+            toggle.addEventListener('click', () => this.setEnabled(!this.getEnabled()));
+            this.append(toggle);
+        }
+        if (!enabled)
+            return;
+        const effects = options.effects;
+        if (effects.santaHat)
+            this.santaHat();
+        if (effects.snowfall && !this.reducedMotion())
+            this.snowfall();
+        if (effects.hiddenGift)
+            this.hiddenGift();
+        if (effects.reindeerPeek && !this.reducedMotion())
+            this.reindeerPeek();
+        if (effects.festiveLights)
+            this.festiveLights();
+        if (effects.cornerOrnament)
+            this.cornerOrnament();
+        if (effects.starSparkle)
+            this.starSparkle();
+        if (effects.snowGlobe)
+            this.snowGlobe();
+        if (effects.christmasCountdown)
+            this.christmasCountdown();
+        if (effects.sleigh)
+            this.sleigh();
+        if (effects.treeLights)
+            this.treeLights();
+        if (effects.secretSequence)
+            this.secretSequence();
+    }
+    santaHat() {
+        const art = el('span', 'ss-hat ss-fixed');
+        art.append(icon('hat'));
+        this.append(art);
+        if (!this.positionAt(this.options.anchors.logo, art, -23, -16))
+            art.remove();
+    }
+    snowfall(burst = false) {
+        const layer = this.append(el('div', `ss-snow ${burst ? 'ss-snow-burst' : ''}`));
+        layer.setAttribute('aria-hidden', 'true');
+        const count = burst ? 16 : ({ low: 8, medium: 15, high: 25 }[this.options.intensity]);
+        for (let i = 0; i < count; i++) {
+            const flake = el('span', 'ss-flake');
+            flake.textContent = '✧';
+            flake.style.left = `${(i * 37 + 13) % 97}%`;
+            flake.style.animationDelay = burst ? `${i * 0.05}s` : `${-((i * 3.7) % 17)}s`;
+            flake.style.animationDuration = `${burst ? 2 + i % 2 : 12 + (i % 6) * 3}s`;
+            flake.style.fontSize = `${9 + i % 8}px`;
+            layer.append(flake);
+        }
+        if (burst) {
+            const timer = window.setTimeout(() => layer.remove(), 4000);
+            this.cleanup(() => clearTimeout(timer));
+        }
+    }
+    showGreeting(origin) {
+        if (!this.layer)
+            return;
+        this.greetingCleanup?.();
+        this.greetingCleanup = null;
+        this.layer.querySelector('.ss-greeting')?.remove();
+        const messages = MESSAGES[this.options.locale];
+        const panel = el('div', 'ss-greeting');
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', messages.gift);
+        const title = el('strong', 'ss-greeting-title');
+        title.textContent = `✦  ${messages.later}`;
+        const body = el('p', 'ss-greeting-message');
+        body.textContent = this.options.greeting || messages.greeting;
+        const close = el('button', 'ss-greeting-close');
+        close.type = 'button';
+        close.textContent = '×';
+        close.setAttribute('aria-label', messages.close);
+        const closePanel = () => {
+            panel.remove();
+            document.removeEventListener('keydown', onEscape);
+            this.greetingCleanup = null;
+            origin?.focus();
+        };
+        const onEscape = (event) => {
+            if (event.key === 'Escape')
+                closePanel();
+        };
+        close.addEventListener('click', closePanel);
+        panel.append(close, title, body);
+        this.append(panel);
+        document.addEventListener('keydown', onEscape);
+        this.greetingCleanup = () => document.removeEventListener('keydown', onEscape);
+        close.focus();
+        this.emit('gift-opened');
+    }
+    hiddenGift() {
+        const gift = button(MESSAGES[this.options.locale].gift, 'ss-gift ss-fixed', 'gift');
+        gift.addEventListener('click', () => this.showGreeting(gift));
+        this.append(gift);
+        const target = this.anchor(this.options.anchors.gift);
+        if (target) {
+            gift.classList.add('ss-gift-anchored');
+            this.positionAt(this.options.anchors.gift, gift, -12, -10);
+        }
+    }
+    reindeerPeek() {
+        const deer = this.append(el('span', 'ss-reindeer'));
+        deer.setAttribute('aria-hidden', 'true');
+        deer.append(icon('reindeer'));
+        const timer = window.setTimeout(() => deer.remove(), 8500);
+        this.cleanup(() => clearTimeout(timer));
+    }
+    festiveLights() {
+        const anchor = this.anchor(this.options.anchors.header);
+        if (!anchor)
+            return;
+        const lights = this.append(el('span', 'ss-lights ss-fixed'));
+        lights.setAttribute('aria-hidden', 'true');
+        for (let n = 0; n < 16; n++) {
+            const bulb = el('i', 'ss-bulb');
+            lights.append(bulb);
+        }
+        const place = () => {
+            const rect = anchor.getBoundingClientRect();
+            lights.hidden = rect.width < 100 || rect.bottom < 0 || rect.top > innerHeight;
+            lights.style.left = `${Math.max(0, rect.left)}px`;
+            lights.style.top = `${Math.max(0, rect.bottom - 7)}px`;
+            lights.style.width = `${Math.max(0, rect.width)}px`;
+        };
+        place();
+        window.addEventListener('scroll', place, true);
+        window.addEventListener('resize', place);
+        this.cleanup(() => { window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); });
+    }
+    cornerOrnament() {
+        const ornament = this.append(el('span', 'ss-ornament'));
+        ornament.setAttribute('aria-hidden', 'true');
+        ornament.append(icon('ornament'));
+    }
+    starSparkle() {
+        const star = button(MESSAGES[this.options.locale].star, 'ss-star ss-fixed', 'star');
+        star.addEventListener('click', () => {
+            if (!this.reducedMotion()) {
+                star.classList.remove('ss-activated');
+                // Force restart for successive intentional clicks, without layout shifts.
+                void star.offsetWidth;
+                star.classList.add('ss-activated');
+            }
+            this.showGreeting(star);
+            this.emit('easter-egg', { effect: 'starSparkle' });
+        });
+        this.append(star);
+    }
+    snowGlobe() {
+        const globe = button(MESSAGES[this.options.locale].globe, 'ss-globe ss-fixed', 'globe');
+        globe.addEventListener('click', () => {
+            if (!this.reducedMotion()) {
+                globe.classList.remove('ss-shake');
+                void globe.offsetWidth;
+                globe.classList.add('ss-shake');
+            }
+            this.emit('easter-egg', { effect: 'snowGlobe' });
+        });
+        this.append(globe);
+    }
+    christmasCountdown() {
+        const countdown = this.append(el('div', 'ss-countdown'));
+        const n = dayUntilChristmas(new Date(), this.options.schedule.timezone);
+        const messages = MESSAGES[this.options.locale];
+        countdown.textContent = n > 0 ? messages.days(n) : n === 0 ? messages.today : messages.later;
+    }
+    sleigh() {
+        const trigger = button(MESSAGES[this.options.locale].sleigh, 'ss-sleigh-trigger ss-fixed', 'sleigh');
+        trigger.addEventListener('click', () => {
+            if (!this.reducedMotion()) {
+                const sleigh = this.append(el('div', 'ss-flying-sleigh'));
+                sleigh.setAttribute('aria-hidden', 'true');
+                sleigh.append(icon('sleigh'));
+                const timer = window.setTimeout(() => sleigh.remove(), 6500);
+                this.cleanup(() => clearTimeout(timer));
+            }
+            this.emit('easter-egg', { effect: 'sleigh' });
+        });
+        this.append(trigger);
+    }
+    treeLights() {
+        const tree = button(MESSAGES[this.options.locale].tree, 'ss-tree ss-fixed', 'tree');
+        tree.setAttribute('aria-pressed', 'false');
+        tree.addEventListener('click', () => {
+            const active = tree.classList.toggle('ss-tree-on');
+            tree.setAttribute('aria-pressed', String(active));
+            this.emit('easter-egg', { effect: 'treeLights', active });
+        });
+        this.append(tree);
+    }
+    secretSequence() {
+        const sequence = this.options.secret.sequence.toLowerCase().slice(0, 32);
+        if (!sequence)
+            return;
+        let pressed = '';
+        const onKey = (event) => {
+            if (event.ctrlKey || event.altKey || event.metaKey || nearestTextInput(event.target))
+                return;
+            if (event.key.length !== 1)
+                return;
+            pressed = (pressed + event.key.toLowerCase()).slice(-sequence.length);
+            if (pressed === sequence) {
+                pressed = '';
+                this.showGreeting();
+                if (!this.reducedMotion())
+                    this.snowfall(true);
+                this.emit('easter-egg', { effect: 'secretSequence' });
+            }
+        };
+        document.addEventListener('keydown', onKey);
+        this.cleanup(() => document.removeEventListener('keydown', onKey));
+    }
+}
+export function createSeasonalSpirit(options = {}) {
+    return new SeasonalSpirit(options);
+}
+//# sourceMappingURL=index.js.map

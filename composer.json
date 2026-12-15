@@ -1,0 +1,9 @@
+{
+  "name": "pc-dissanayake/seasonal-spirit",
+  "description": "Laravel integration for Seasonal Spirit's non-intrusive festive UI effects",
+  "type": "library",
+  "license": "MIT",
+  "require": {"php": "^8.2", "illuminate/support": "^10.0 || ^11.0 || ^12.0 || ^13.0", "illuminate/view": "^10.0 || ^11.0 || ^12.0 || ^13.0"},
+  "autoload": {"psr-4": {"SeasonalSpirit\\Laravel\\": "src/"}},
+  "extra": {"laravel": {"providers": ["SeasonalSpirit\\Laravel\\SeasonalSpiritServiceProvider"]}}
+}

@@ -86,6 +86,18 @@ Interactive gimmicks include configurable per-effect cooldowns (in milliseconds)
 ],
 ```
 
+### Custom Texts
+
+Customize the sleigh speech bubble and full-page tree showcase texts under `defaults.texts` in `config/seasonal-spirit.php`:
+
+```php
+'texts' => [
+    'sleighSpeech' => 'Ho Ho Ho!',
+    'treeTitle' => 'Merry Christmas',
+    'treeCaption' => '', // Falls back to greeting / locale default when empty
+],
+```
+
 ## License
 
 MIT

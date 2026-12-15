@@ -36,6 +36,11 @@ return [
             'treeLights' => 400,
             'secretSequence' => 4000,
         ],
+        'texts' => [
+            'sleighSpeech' => 'Ho Ho Ho!',
+            'treeTitle' => 'Merry Christmas',
+            'treeCaption' => '',
+        ],
     ],
     'presets' => [
         'public' => [],

@@ -232,6 +232,12 @@
   transform-origin: 60px 14px;
   animation: ss-tree-star-glow 1.2s ease-in-out infinite alternate;
 }
+.ss-tree-stage-title {
+  position: relative; margin: 0; padding: 0 24px; text-align: center;
+  color: #ffd447; font-size: clamp(24px, 4.2vw, 38px); font-weight: 700;
+  letter-spacing: .02em;
+  text-shadow: 0 2px 18px rgba(255, 212, 71, .55);
+}
 .ss-tree-stage-caption {
   position: relative; margin: 0; padding: 0 24px; text-align: center;
   color: #fef3c7; font-size: clamp(16px, 2.4vw, 22px); font-weight: 600;

@@ -58,6 +58,11 @@ const DEFAULTS = {
     accessibility: { respectReducedMotion: true, allowUserDisable: true },
     preferences: { storage: 'local', key: 'seasonal-spirit:enabled' },
     secret: { sequence: 'jingle' },
+    texts: {
+        sleighSpeech: 'Ho Ho Ho!',
+        treeTitle: 'Merry Christmas',
+        treeCaption: ''
+    },
     rateLimits: {
         toggle: 300,
         hiddenGift: 500,
@@ -189,6 +194,7 @@ export function resolveOptions(options = {}) {
         accessibility: { ...DEFAULTS.accessibility, ...options.accessibility },
         preferences: { ...DEFAULTS.preferences, ...options.preferences },
         secret: { ...DEFAULTS.secret, ...options.secret },
+        texts: { ...DEFAULTS.texts, ...options.texts },
         rateLimits: { ...DEFAULTS.rateLimits, ...options.rateLimits },
         includeRoutes: options.includeRoutes ?? [...DEFAULTS.includeRoutes],
         excludeRoutes: options.excludeRoutes ?? [...DEFAULTS.excludeRoutes]
@@ -691,8 +697,9 @@ export class SeasonalSpirit {
                 spoken = true;
                 sleigh.disabled = true;
                 sleigh.classList.add('ss-sleigh-paused', 'ss-sleigh-spoken');
+                const speech = this.options.texts?.sleighSpeech || 'Ho Ho Ho!';
                 const bubble = el('span', 'ss-sleigh-bubble');
-                bubble.textContent = 'Ho Ho Ho!';
+                bubble.textContent = speech;
                 sleigh.append(bubble);
                 const elapsed = Date.now() - launchedAt;
                 const remaining = Math.max(0, 9000 - elapsed);
@@ -701,7 +708,7 @@ export class SeasonalSpirit {
                     bubble.remove();
                     sleigh.classList.remove('ss-sleigh-paused');
                 }, 2200);
-                this.emit('easter-egg', { effect: 'sleigh', speech: 'Ho Ho Ho!' });
+                this.emit('easter-egg', { effect: 'sleigh', speech });
             };
             sleigh.addEventListener('pointerdown', onSpeak);
             sleigh.addEventListener('click', onSpeak);
@@ -780,10 +787,13 @@ export class SeasonalSpirit {
             const hero = el('div', 'ss-tree-stage-hero');
             hero.append(icon('tree'));
 
-            const caption = el('p', 'ss-tree-stage-caption');
-            caption.textContent = this.options.greeting || MESSAGES[this.options.locale].greeting;
+            const title = el('h2', 'ss-tree-stage-title');
+            title.textContent = this.options.texts?.treeTitle || 'Merry Christmas';
 
-            stage.append(stars, close, hero, caption);
+            const caption = el('p', 'ss-tree-stage-caption');
+            caption.textContent = this.options.texts?.treeCaption || this.options.greeting || MESSAGES[this.options.locale].greeting;
+
+            stage.append(stars, close, hero, title, caption);
             const onKey = (event) => {
                 if (event.key === 'Escape')
                     closeStage();

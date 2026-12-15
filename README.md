@@ -94,7 +94,7 @@ Customize the sleigh speech bubble and full-page tree showcase texts under `defa
 'texts' => [
     'sleighSpeech' => 'Ho Ho Ho!',
     'treeTitle' => 'Merry Christmas',
-    'treeCaption' => '', // Falls back to greeting / locale default when empty
+    'treeCaption' => 'Wishing you a peaceful and joyful holiday season!',
 ],
 ```
 

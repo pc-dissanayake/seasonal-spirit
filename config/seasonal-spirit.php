@@ -39,7 +39,7 @@ return [
         'texts' => [
             'sleighSpeech' => 'Ho Ho Ho!',
             'treeTitle' => 'Merry Christmas',
-            'treeCaption' => '',
+            'treeCaption' => 'Wishing you a peaceful and joyful holiday season!',
         ],
     ],
     'presets' => [

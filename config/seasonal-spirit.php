@@ -11,6 +11,23 @@ return [
         ],
         'locale' => 'en', // en, si, ta
         'intensity' => 'low',
+        // Toggle individual decorations and interactions for the public preset.
+        // Set any option to true or false without changing the preset in the view.
+        'effects' => [
+            'santaHat' => false,
+            'snowfall' => true,
+            'hiddenGift' => false,
+            'reindeerPeek' => false,
+            'festiveLights' => false,
+            'cornerOrnament' => false,
+            'starSparkle' => false,
+            'snowGlobe' => false,
+            'christmasCountdown' => false,
+            'sleigh' => false,
+            'sleighTrigger' => false,
+            'treeLights' => false,
+            'secretSequence' => true,
+        ],
         'excludeRoutes' => ['/payments/*', '/patients/*', '/applications/*'],
         'anchors' => [
             'logo' => '[data-seasonal-anchor="logo"]',

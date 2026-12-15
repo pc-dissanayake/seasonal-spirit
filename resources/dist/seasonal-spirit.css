@@ -234,6 +234,40 @@
   92% { opacity: 1; }
   100% { transform: translate3d(calc(100vw + 380px), -36px, 0) rotate(-7deg); opacity: 0; }
 }
+.ss-flying-sleigh .ss-sleigh-body {
+  transform-origin: 80px 72px;
+  animation: ss-sleigh-bob 0.8s ease-in-out infinite alternate;
+}
+.ss-flying-sleigh .ss-santa-arm {
+  transform-origin: 68px 56px;
+  animation: ss-santa-wave 0.55s ease-in-out infinite alternate;
+}
+.ss-flying-sleigh .ss-reindeer-run {
+  transform-origin: 26px 24px;
+  animation: ss-reindeer-gallop 0.65s ease-in-out var(--ss-rd, 0s) infinite alternate;
+}
+.ss-flying-sleigh .ss-lead-nose {
+  animation: ss-nose-glow 0.9s ease-in-out infinite alternate;
+}
+.ss-flying-sleigh .ss-dust-dot {
+  animation: ss-dust-twinkle 0.9s ease-in-out var(--ss-dd, 0s) infinite alternate;
+}
+@keyframes ss-sleigh-bob {
+  0% { transform: translateY(0) rotate(-1deg); }
+  100% { transform: translateY(-3.5px) rotate(1.5deg); }
+}
+@keyframes ss-santa-wave {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(14deg); }
+}
+@keyframes ss-reindeer-gallop {
+  0% { transform: translateY(2px) rotate(-6deg); }
+  100% { transform: translateY(-5px) rotate(5deg); }
+}
+@keyframes ss-dust-twinkle {
+  0% { opacity: .2; transform: translateX(0) scale(.75); }
+  100% { opacity: 1; transform: translateX(-6px) scale(1.25); }
+}
 @media (max-width: 640px) {
   .ss-lights, .ss-countdown, .ss-ornament, .ss-reindeer, .ss-sleigh-trigger { display: none; }
   .ss-gift { width: 37px; height: 37px; left: 12px; bottom: 12px; }

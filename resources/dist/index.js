@@ -91,18 +91,40 @@ export function calendarDay(now, timezone) {
     const day = parts.find((p) => p.type === 'day')?.value ?? '01';
     return `${month}-${day}`;
 }
-/** An immutable Christmas-only gate. Callers cannot extend or bypass the window. */
+/** Current local month-day and 24-hour time (`MM-DD HH:mm`) in a given IANA timezone. */
+function calendarMinute(now, timezone) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: timezone, month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(now);
+    const get = (type, fallback) => parts.find((p) => p.type === type)?.value ?? fallback;
+    return `${get('month', '01')}-${get('day', '01')} ${get('hour', '00')}:${get('minute', '00')}`;
+}
+const SCHEDULE_RE = /^\d{2}-\d{2}(?: \d{2}:\d{2})?$/;
+function normalizeBound(value, boundaryTime) {
+    const trimmed = value.trim();
+    if (!SCHEDULE_RE.test(trimmed))
+        return null;
+    return trimmed.length === 5 ? `${trimmed} ${boundaryTime}` : trimmed;
+}
+/** Evaluates whether `now` falls within the configured `MM-DD` / `MM-DD HH:mm` window. */
 export function isWithinSchedule(schedule, now = new Date()) {
     if (!schedule)
         return false;
-    let today;
+    const start = normalizeBound(schedule.start ?? CHRISTMAS_WINDOW.start, '00:00');
+    const end = normalizeBound(schedule.end ?? CHRISTMAS_WINDOW.end, '23:59');
+    if (!start || !end)
+        return false;
+    let current;
     try {
-        today = calendarDay(now, schedule.timezone ?? 'Asia/Colombo');
+        current = calendarMinute(now, schedule.timezone ?? 'Asia/Colombo');
     }
     catch {
         return false;
     } // Invalid IANA timezone: fail closed.
-    return today >= CHRISTMAS_WINDOW.start && today <= CHRISTMAS_WINDOW.end;
+    return start <= end
+        ? current >= start && current <= end
+        : current >= start || current <= end;
 }
 /** Find the next midnight in a given IANA timezone, including DST transitions. */
 export function millisecondsUntilNextLocalDay(now, timezone) {
@@ -137,11 +159,19 @@ export function resolveOptions(options = {}) {
         if (typeof options.effects?.[key] === 'boolean')
             effects[key] = options.effects[key];
     }
+    const schedule = {
+        start: typeof options.schedule?.start === 'string' && options.schedule.start.trim()
+            ? options.schedule.start.trim()
+            : CHRISTMAS_WINDOW.start,
+        end: typeof options.schedule?.end === 'string' && options.schedule.end.trim()
+            ? options.schedule.end.trim()
+            : CHRISTMAS_WINDOW.end,
+        timezone: options.timezone ?? options.schedule?.timezone ?? DEFAULTS.schedule.timezone
+    };
     return {
         ...DEFAULTS,
         ...options,
-        // Fixed seasonal window always wins, including over runtime JSON fields.
-        schedule: { ...CHRISTMAS_WINDOW, timezone: options.timezone ?? DEFAULTS.schedule.timezone },
+        schedule,
         preset,
         locale,
         effects,

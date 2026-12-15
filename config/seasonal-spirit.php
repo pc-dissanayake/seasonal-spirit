@@ -3,9 +3,12 @@
 return [
     'defaults' => [
         'enabled' => env('SEASONAL_SPIRIT_ENABLED', true),
-        // Immutable Christmas-only dates in the TypeScript engine.
-        // Only the IANA timezone is configurable.
         'timezone' => env('SEASONAL_SPIRIT_TIMEZONE', 'Asia/Colombo'),
+        'schedule' => [
+            // Format: 'MM-DD' or 'MM-DD HH:mm' (24-hour, interpreted in the configured timezone).
+            'start' => env('SEASONAL_SPIRIT_START', '12-10'),
+            'end' => env('SEASONAL_SPIRIT_END', '12-26'),
+        ],
         'locale' => 'en', // en, si, ta
         'intensity' => 'low',
         'excludeRoutes' => ['/payments/*', '/patients/*', '/applications/*'],

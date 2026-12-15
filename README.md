@@ -2,7 +2,7 @@
 
 Dependency-free, non-intrusive Christmas UI effects for Laravel Blade applications.
 
-> **Fixed date rule:** Decorations are active **only December 10–26 inclusive**, calculated in the configured IANA timezone (default `Asia/Colombo`). They turn on at December 10, 00:00 and turn off at December 27, 00:00.
+> **Default date rule:** Decorations default to **December 10–26 inclusive** (`12-10` to `12-26`), calculated in the configured IANA timezone (default `Asia/Colombo`). You can customize the timezone and start/end dates or times via `.env`.
 
 ## Installation
 
@@ -37,11 +37,14 @@ Optional anchor attributes on your HTML elements:
 
 ## Configuration
 
-Set in `.env` if needed:
+Set in your Laravel `.env` (see `.env.example`):
 
 ```env
 SEASONAL_SPIRIT_ENABLED=true
 SEASONAL_SPIRIT_TIMEZONE=Asia/Colombo
+# Format: MM-DD or "MM-DD HH:mm" (24-hour, in the configured timezone)
+SEASONAL_SPIRIT_START=12-10
+SEASONAL_SPIRIT_END=12-26
 ```
 
 Or edit `config/seasonal-spirit.php` after publishing.

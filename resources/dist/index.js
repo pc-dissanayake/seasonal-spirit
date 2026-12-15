@@ -7,37 +7,37 @@ export const CHRISTMAS_WINDOW = Object.freeze({ start: '12-10', end: '12-26' });
 const EFFECTS = [
     'santaHat', 'snowfall', 'hiddenGift', 'reindeerPeek', 'festiveLights',
     'cornerOrnament', 'starSparkle', 'snowGlobe', 'christmasCountdown',
-    'sleigh', 'treeLights', 'secretSequence'
+    'sleigh', 'sleighTrigger', 'treeLights', 'secretSequence'
 ];
 export const PRESETS = {
     minimal: {
         santaHat: false, snowfall: false, hiddenGift: true, reindeerPeek: false,
         festiveLights: false, cornerOrnament: true, starSparkle: false,
-        snowGlobe: false, christmasCountdown: false, sleigh: false,
+        snowGlobe: false, christmasCountdown: false, sleigh: false, sleighTrigger: false,
         treeLights: false, secretSequence: false
     },
     dashboard: {
         santaHat: true, snowfall: false, hiddenGift: true, reindeerPeek: false,
         festiveLights: false, cornerOrnament: false, starSparkle: false,
-        snowGlobe: false, christmasCountdown: false, sleigh: false,
+        snowGlobe: false, christmasCountdown: false, sleigh: false, sleighTrigger: false,
         treeLights: false, secretSequence: false
     },
     admin: {
         santaHat: false, snowfall: false, hiddenGift: true, reindeerPeek: false,
         festiveLights: false, cornerOrnament: false, starSparkle: false,
-        snowGlobe: false, christmasCountdown: false, sleigh: false,
+        snowGlobe: false, christmasCountdown: false, sleigh: false, sleighTrigger: false,
         treeLights: false, secretSequence: false
     },
     public: {
         santaHat: true, snowfall: true, hiddenGift: true, reindeerPeek: true,
         festiveLights: true, cornerOrnament: true, starSparkle: true,
-        snowGlobe: false, christmasCountdown: true, sleigh: false,
+        snowGlobe: false, christmasCountdown: true, sleigh: false, sleighTrigger: false,
         treeLights: false, secretSequence: true
     },
     festive: {
         santaHat: true, snowfall: true, hiddenGift: true, reindeerPeek: true,
         festiveLights: true, cornerOrnament: true, starSparkle: true,
-        snowGlobe: true, christmasCountdown: true, sleigh: true,
+        snowGlobe: true, christmasCountdown: true, sleigh: true, sleighTrigger: false,
         treeLights: true, secretSequence: true
     }
 };
@@ -205,7 +205,7 @@ const SVG = {
     globe: `<svg viewBox="0 0 64 74" aria-hidden="true"><circle cx="32" cy="30" r="27" fill="#e7f4fa" stroke="#8ab8c8" stroke-width="3"/><path d="M8 40 23 25l10 12 9-7 15 12" stroke="#92c0be" stroke-width="4" fill="none"/><circle cx="19" cy="20" r="3" fill="#fff"/><circle cx="43" cy="17" r="3" fill="#fff"/><circle cx="38" cy="44" r="2.5" fill="#fff"/><path d="M15 57h34l5 13H10Z" fill="#a12d40"/><path d="M12 67h40" stroke="#d5b061" stroke-width="3"/></svg>`,
     tree: `<svg viewBox="0 0 120 156" aria-hidden="true"><ellipse cx="60" cy="147" rx="44" ry="6" fill="rgba(34,58,54,.14)"/><rect x="53" y="118" width="14" height="24" rx="2" fill="#7d4e2d"/><path d="M60 22 42 52h10L31 82h11L20 112h13L12 134h96L87 112h13L78 82h11L68 52h10Z" fill="#1b6b49"/><path d="M60 24 46 50h9L36 80h10L26 110h12L19 131h82L82 110h12L74 80h10L65 50h9Z" fill="#238256"/><path d="M46 47q14 7 28 0M36 73q24 10 48 0M26 102q34 12 68 0M19 124q41 12 82 0" fill="none" stroke="#e5b85c" stroke-width="2" stroke-linecap="round" opacity=".85"/><g fill="#d13242"><path d="M60 21c-6-5-12-4-12 2 0 4 6 5 12 1 6 4 12 3 12-1 0-6-6-7-12-2Z"/><path d="M57 24l-5 9 4-1 4-8Zm6 0l5 9-4-1-4-8Z"/><circle cx="60" cy="22" r="3" fill="#ff5468"/></g><g fill="#d93848"><circle cx="48" cy="59" r="3.5"/><circle cx="75" cy="65" r="3.5"/><circle cx="38" cy="92" r="4"/><circle cx="83" cy="95" r="4"/><circle cx="54" cy="115" r="4"/><circle cx="29" cy="121" r="3.5"/></g><g fill="#3b82f6"><circle cx="67" cy="54" r="3.2"/><circle cx="52" cy="84" r="3.8"/><circle cx="72" cy="109" r="3.8"/><circle cx="91" cy="122" r="3.5"/></g><g fill="#a855f7"><circle cx="43" cy="70" r="3.2"/><circle cx="65" cy="94" r="3.6"/><circle cx="42" cy="119" r="3.6"/></g><g class="ss-tree-lights"><circle class="ss-tree-light" style="--ss-td:0s" cx="56" cy="40" r="2.8" fill="#ffe066"/><circle class="ss-tree-light" style="--ss-td:.35s" cx="65" cy="44" r="2.8" fill="#ff5c77"/><circle class="ss-tree-light" style="--ss-td:.7s" cx="44" cy="56" r="2.8" fill="#6ee7b7"/><circle class="ss-tree-light" style="--ss-td:1.05s" cx="60" cy="63" r="3" fill="#ffe066"/><circle class="ss-tree-light" style="--ss-td:1.4s" cx="78" cy="74" r="2.8" fill="#7dd3fc"/><circle class="ss-tree-light" style="--ss-td:.2s" cx="35" cy="82" r="3" fill="#ff5c77"/><circle class="ss-tree-light" style="--ss-td:.55s" cx="58" cy="88" r="3" fill="#ffe066"/><circle class="ss-tree-light" style="--ss-td:.9s" cx="76" cy="99" r="3" fill="#6ee7b7"/><circle class="ss-tree-light" style="--ss-td:1.25s" cx="45" cy="104" r="3" fill="#7dd3fc"/><circle class="ss-tree-light" style="--ss-td:.45s" cx="63" cy="117" r="3" fill="#ff5c77"/><circle class="ss-tree-light" style="--ss-td:.8s" cx="85" cy="118" r="3" fill="#ffe066"/><circle class="ss-tree-light" style="--ss-td:1.15s" cx="25" cy="126" r="2.8" fill="#7dd3fc"/><circle class="ss-tree-light" style="--ss-td:1.5s" cx="52" cy="127" r="3" fill="#6ee7b7"/><circle class="ss-tree-light" style="--ss-td:.65s" cx="74" cy="127" r="3" fill="#ff5c77"/></g><g class="ss-tree-star"><path d="m60 2 3.5 7.5 8.2 1.1-6 5.7 1.5 8.2L60 20.6l-7.2 3.9 1.5-8.2-6-5.7 8.2-1.1Z" fill="#ffd447" stroke="#c98e1e" stroke-width="1.3"/></g><g><rect x="14" y="128" width="15" height="16" rx="2" fill="#9333ea"/><path d="M21.5 128v16M14 136h15" stroke="#f5d0fe" stroke-width="2"/><rect x="24" y="131" width="18" height="16" rx="2" fill="#dc2626"/><path d="M33 131v16M24 139h18" stroke="#fde047" stroke-width="2.2"/><rect x="40" y="134" width="22" height="14" rx="2" fill="#eab308"/><path d="M51 134v14M40 141h22" stroke="#dc2626" stroke-width="2.2"/><path d="M68 129h14v13c0 4-3 6-8 6h-5c-3 0-4-2-4-4s2-4 5-4h2v-11Z" fill="#dc2626"/><rect x="66" y="126" width="18" height="5" rx="2" fill="#f8fafc"/><rect x="85" y="130" width="17" height="16" rx="2" fill="#2563eb"/><path d="M93.5 130v16M85 138h17" stroke="#93c5fd" stroke-width="2"/></g></svg>`,
     sleigh: `<svg viewBox="0 0 130 68" aria-hidden="true"><path d="M16 55h82c8 0 13-4 15-11" fill="none" stroke="#d8b15c" stroke-width="3.5" stroke-linecap="round"/><path d="M13 59h88c10 0 16-5 17-13" fill="none" stroke="#c89e47" stroke-width="2.5" stroke-linecap="round"/><path d="M35 48v7M62 48v7M88 48v7" stroke="#d8b15c" stroke-width="3" stroke-linecap="round"/><rect x="29" y="21" width="15" height="16" rx="2" fill="#237a58"/><path d="M36 21v16M29 29h15" stroke="#dfb85f" stroke-width="2"/><rect x="42" y="24" width="12" height="13" rx="2" fill="#dfb85f"/><path d="M24 34c4 12 12 16 26 16h38c10 0 18-5 21-15-6 3-13 4-20 4H52c-10 0-18-3-28-5Z" fill="#bd3647"/><path d="M24 34c10 2 18 5 28 5h37c7 0 14-1 20-4" fill="none" stroke="#d8b15c" stroke-width="2.5" stroke-linecap="round"/><path d="M68 38c0-9 5-14 13-14s13 5 13 14Z" fill="#c43b4d"/><circle cx="81" cy="19" r="7" fill="#f3e1cb"/><path d="M74 21c1 6 5 8 7 8s6-2 7-8c-2 2-5 3-7 3s-5-1-7-3Z" fill="#f8f1e3"/><path d="M74 16c1-6 6-10 11-11l5 7-16 4Z" fill="#c43b4d"/><rect x="73" y="14" width="16" height="3.5" rx="1.7" fill="#f8f1e3"/><circle cx="91" cy="12" r="3" fill="#f8f1e3"/></svg>`,
-    sleighFlying: `<svg viewBox="0 0 210 74" aria-hidden="true"><g opacity=".75"><circle cx="10" cy="48" r="2" fill="#f5dc72"/><circle cx="20" cy="42" r="1.5" fill="#fff"/><circle cx="28" cy="52" r="2.2" fill="#f5dc72"/><circle cx="36" cy="45" r="1.4" fill="#c9e5ff"/></g><path d="M38 59h78c8 0 13-4 15-11" fill="none" stroke="#d8b15c" stroke-width="3.5" stroke-linecap="round"/><path d="M35 63h84c10 0 16-5 17-13" fill="none" stroke="#c89e47" stroke-width="2.5" stroke-linecap="round"/><path d="M55 52v7M82 52v7M106 52v7" stroke="#d8b15c" stroke-width="3" stroke-linecap="round"/><rect x="49" y="25" width="15" height="16" rx="2" fill="#237a58"/><path d="M56 25v16M49 33h15" stroke="#dfb85f" stroke-width="2"/><rect x="62" y="28" width="12" height="13" rx="2" fill="#dfb85f"/><path d="M44 38c4 12 12 16 26 16h38c10 0 18-5 21-15-6 3-13 4-20 4H72c-10 0-18-3-28-5Z" fill="#bd3647"/><path d="M44 38c10 2 18 5 28 5h37c7 0 14-1 20-4" fill="none" stroke="#d8b15c" stroke-width="2.5" stroke-linecap="round"/><path d="M88 42c0-9 5-14 13-14s13 5 13 14Z" fill="#c43b4d"/><circle cx="101" cy="23" r="7" fill="#f3e1cb"/><path d="M94 25c1 6 5 8 7 8s6-2 7-8c-2 2-5 3-7 3s-5-1-7-3Z" fill="#f8f1e3"/><path d="M94 20c1-6 6-10 11-11l5 7-16 4Z" fill="#c43b4d"/><rect x="93" y="18" width="16" height="3.5" rx="1.7" fill="#f8f1e3"/><circle cx="111" cy="16" r="3" fill="#f8f1e3"/><path d="M113 38q28 4 56-9" fill="none" stroke="#d8b15c" stroke-width="1.6" stroke-dasharray="3 2"/><g fill="#8c5a37"><ellipse cx="166" cy="40" rx="14" ry="8"/><path d="M153 43l-7 13M160 46l-3 12M173 46l5 12M178 42l10 11" stroke="#8c5a37" stroke-width="3" stroke-linecap="round"/><path d="M174 36l6-12 7 2-4 12Z"/><ellipse cx="183" cy="25" rx="7" ry="5.5"/><path d="M180 20l-4-9m4 9 3-8m-3 5-5-2m11 6-2-9m2 9 4-7" stroke="#6d4428" stroke-width="2" stroke-linecap="round" fill="none"/></g><circle cx="152" cy="39" r="3" fill="#f8f1e3"/><circle cx="190" cy="25" r="3" fill="#d93848"/><rect x="176" y="30" width="8" height="3" rx="1.5" fill="#bd3647"/></svg>`
+    sleighFlying: `<svg viewBox="0 0 360 110" aria-hidden="true"><g opacity=".8"><circle cx="12" cy="84" r="2.2" fill="#ffd447"/><circle cx="24" cy="76" r="1.6" fill="#fff"/><circle cx="34" cy="88" r="2.4" fill="#ffd447"/><circle cx="44" cy="79" r="1.5" fill="#bae6fd"/></g><path d="M36 92h72c10 0 16-6 18-16" fill="none" stroke="#d8b15c" stroke-width="3.5" stroke-linecap="round"/><path d="M33 96h78c12 0 18-6 20-18" fill="none" stroke="#c89e47" stroke-width="2.5" stroke-linecap="round"/><path d="M52 84v8M78 84v8M100 84v8" stroke="#d8b15c" stroke-width="3" stroke-linecap="round"/><rect x="74" y="48" width="16" height="17" rx="2.5" fill="#237a58"/><path d="M82 48v17M74 56.5h16" stroke="#ffd447" stroke-width="2"/><rect x="88" y="51" width="14" height="14" rx="2.5" fill="#eab308"/><rect x="64" y="53" width="12" height="12" rx="2" fill="#9333ea"/><path d="M38 64c4 14 13 19 28 19h40c11 0 20-6 23-18-7 4-14 5-22 5H68c-11 0-20-3-30-6Z" fill="#c82838"/><path d="M38 64c11 3 19 6 30 6h39c8 0 15-1 22-5" fill="none" stroke="#ffd447" stroke-width="2.5" stroke-linecap="round"/><g fill="#f8d8dc" opacity=".75"><circle cx="58" cy="74" r="1.5"/><circle cx="72" cy="76" r="1.5"/><circle cx="88" cy="75" r="1.5"/><circle cx="104" cy="73" r="1.5"/></g><path d="M48 67c0-10 5-16 13-16s13 6 13 16Z" fill="#c82838"/><path d="M68 56l11-12" stroke="#c82838" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="43" r="3.5" fill="#ffd447"/><circle cx="61" cy="46" r="7" fill="#f3e1cb"/><path d="M54 48c1 6 5 9 7 9s6-3 7-9c-2 2-5 3-7 3s-5-1-7-3Z" fill="#fff"/><path d="M54 43c1-6 6-10 11-11l5 7-16 4Z" fill="#c82838"/><rect x="53" y="41" width="16" height="3.5" rx="1.7" fill="#fff"/><circle cx="71" cy="39" r="3" fill="#fff"/><path d="M80 44q52 15 110-4M196 36q42 6 66-10M268 22q40 4 64-9" fill="none" stroke="#f5dc72" stroke-width="1.4" stroke-dasharray="3 2" opacity=".9"/><g transform="translate(152,32)"><ellipse cx="26" cy="24" rx="16" ry="7.5" fill="#8c5a37"/><ellipse cx="27" cy="28" rx="11" ry="3.2" fill="#e6ccb2"/><path d="M13 27l-9 13M19 29l-5 14M36 27l11 9M39 24l13 5" stroke="#8c5a37" stroke-width="3.2" stroke-linecap="round"/><path d="M35 20l8-13 6 3-5 12Z" fill="#8c5a37"/><ellipse cx="46" cy="9" rx="7" ry="4.8" fill="#8c5a37"/><path d="M43 5l-5-10m5 10 3-9m-3 6-6-2m12 6-2-9m2 9 5-7" stroke="#5c381f" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M34 21l7 4" stroke="#d93848" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="22" r="2.5" fill="#e6ccb2"/></g><g transform="translate(220,18)"><ellipse cx="26" cy="24" rx="16" ry="7.5" fill="#8c5a37"/><ellipse cx="27" cy="28" rx="11" ry="3.2" fill="#e6ccb2"/><path d="M13 27l-9 13M19 29l-5 14M36 27l11 9M39 24l13 5" stroke="#8c5a37" stroke-width="3.2" stroke-linecap="round"/><path d="M35 20l8-13 6 3-5 12Z" fill="#8c5a37"/><ellipse cx="46" cy="9" rx="7" ry="4.8" fill="#8c5a37"/><path d="M43 5l-5-10m5 10 3-9m-3 6-6-2m12 6-2-9m2 9 5-7" stroke="#5c381f" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M34 21l7 4" stroke="#d93848" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="22" r="2.5" fill="#e6ccb2"/></g><g transform="translate(288,4)"><ellipse cx="26" cy="24" rx="16" ry="7.5" fill="#8c5a37"/><ellipse cx="27" cy="28" rx="11" ry="3.2" fill="#e6ccb2"/><path d="M13 27l-9 13M19 29l-5 14M36 27l11 9M39 24l13 5" stroke="#8c5a37" stroke-width="3.2" stroke-linecap="round"/><path d="M35 20l8-13 6 3-5 12Z" fill="#8c5a37"/><ellipse cx="46" cy="9" rx="7" ry="4.8" fill="#8c5a37"/><path d="M43 5l-5-10m5 10 3-9m-3 6-6-2m12 6-2-9m2 9 5-7" stroke="#5c381f" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M34 21l7 4" stroke="#d93848" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="22" r="2.5" fill="#e6ccb2"/><circle cx="53" cy="9" r="3" fill="#ff2442"/></g></svg>`
 };
 function icon(name) {
     const element = document.createElement('span');
@@ -661,20 +661,62 @@ export class SeasonalSpirit {
         countdown.textContent = n > 0 ? messages.days(n) : n === 0 ? messages.today : messages.later;
     }
     sleigh() {
-        const trigger = button(MESSAGES[this.options.locale].sleigh, 'ss-sleigh-trigger ss-fixed', 'sleigh');
-        trigger.addEventListener('click', () => {
-            if (!this.canTrigger('sleigh'))
+        if (this.reducedMotion())
+            return;
+        let nextTimer = null;
+        let activeSleigh = null;
+        const launch = () => {
+            if (!this.layer || this.reducedMotion() || activeSleigh)
                 return;
-            if (!this.reducedMotion()) {
-                const sleigh = this.append(el('div', 'ss-flying-sleigh'));
-                sleigh.setAttribute('aria-hidden', 'true');
-                sleigh.append(icon('sleighFlying'));
-                const timer = window.setTimeout(() => sleigh.remove(), 6500);
-                this.cleanup(() => clearTimeout(timer));
-            }
-            this.emit('easter-egg', { effect: 'sleigh' });
+            const sleigh = button(MESSAGES[this.options.locale].sleigh, 'ss-flying-sleigh', 'sleighFlying');
+            sleigh.style.top = `${58 + Math.round(Math.random() * 90)}px`;
+            let bubbleTimer = null;
+            sleigh.addEventListener('click', () => {
+                if (!this.canTrigger('sleigh'))
+                    return;
+                sleigh.querySelector('.ss-sleigh-bubble')?.remove();
+                const bubble = el('span', 'ss-sleigh-bubble');
+                bubble.textContent = 'Ho Ho Ho!';
+                sleigh.append(bubble);
+                if (bubbleTimer)
+                    clearTimeout(bubbleTimer);
+                bubbleTimer = window.setTimeout(() => bubble.remove(), 2200);
+                this.emit('easter-egg', { effect: 'sleigh', speech: 'Ho Ho Ho!' });
+            });
+            activeSleigh = this.append(sleigh);
+            const removeTimer = window.setTimeout(() => {
+                if (bubbleTimer)
+                    clearTimeout(bubbleTimer);
+                sleigh.remove();
+                if (activeSleigh === sleigh)
+                    activeSleigh = null;
+            }, 9000);
+            this.cleanup(() => {
+                clearTimeout(removeTimer);
+                if (bubbleTimer)
+                    clearTimeout(bubbleTimer);
+            });
+        };
+        const scheduleNext = (delay) => {
+            nextTimer = window.setTimeout(() => {
+                launch();
+                scheduleNext(16000 + Math.round(Math.random() * 14000));
+            }, delay);
+        };
+        scheduleNext(2200 + Math.round(Math.random() * 2500));
+        if (this.options.effects.sleighTrigger) {
+            const trigger = button(MESSAGES[this.options.locale].sleigh, 'ss-sleigh-trigger ss-fixed', 'sleigh');
+            trigger.addEventListener('click', () => {
+                if (!this.canTrigger('sleigh'))
+                    return;
+                launch();
+            });
+            this.append(trigger);
+        }
+        this.cleanup(() => {
+            if (nextTimer)
+                clearTimeout(nextTimer);
         });
-        this.append(trigger);
     }
     treeLights() {
         const tree = button(MESSAGES[this.options.locale].tree, 'ss-tree ss-fixed', 'tree');

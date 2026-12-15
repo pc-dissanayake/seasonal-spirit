@@ -477,7 +477,7 @@ export class SeasonalSpirit {
         if (!this.positionAt(this.options.anchors.logo, art, -23, -16))
             art.remove();
     }
-    snowfall(burst = false) {
+    snowfall(burst = false, burstCount = 24) {
         const layer = this.append(el('div', `ss-snow ${burst ? 'ss-snow-burst' : ''}`));
         layer.setAttribute('aria-hidden', 'true');
         const glyphs = ['❄', '❅', '❆', '✻', '✼', '✧', '•'];
@@ -488,21 +488,21 @@ export class SeasonalSpirit {
             { px: 19, cls: 'ss-flake-lg', drift: -32, durOffset: -1 },
             { px: 24, cls: 'ss-flake-xl', drift: 38, durOffset: -3 },
         ];
-        const count = burst ? 20 : ({ low: 14, medium: 24, high: 36 }[this.options.intensity]);
+        const count = burst ? burstCount : ({ low: 14, medium: 24, high: 36 }[this.options.intensity]);
         for (let i = 0; i < count; i++) {
             const tier = sizes[(i * 3 + (i >> 1)) % sizes.length];
             const flake = el('span', `ss-flake ${tier.cls}`);
             flake.textContent = glyphs[(i * 5 + (i % 3)) % glyphs.length];
             flake.style.left = `${(i * 37 + 13) % 97}%`;
-            flake.style.animationDelay = burst ? `${i * 0.05}s` : `${-((i * 3.7) % 17)}s`;
-            const baseDur = burst ? 2 + (i % 2) : Math.max(8, 13 + (i % 6) * 2 + tier.durOffset);
+            flake.style.animationDelay = burst ? `${((i % 20) * 0.06).toFixed(2)}s` : `${-((i * 3.7) % 17)}s`;
+            const baseDur = burst ? (2.2 + (i % 4) * 0.45).toFixed(2) : Math.max(8, 13 + (i % 6) * 2 + tier.durOffset);
             flake.style.animationDuration = `${baseDur}s`;
             flake.style.fontSize = `${tier.px + (i % 3)}px`;
             flake.style.setProperty('--ss-drift', `${tier.drift}px`);
             layer.append(flake);
         }
         if (burst) {
-            const timer = window.setTimeout(() => layer.remove(), 4000);
+            const timer = window.setTimeout(() => layer.remove(), 5000);
             this.cleanup(() => clearTimeout(timer));
         }
     }
@@ -634,7 +634,7 @@ export class SeasonalSpirit {
                 const veil = this.append(el('div', 'ss-globe-veil'));
                 veil.setAttribute('aria-hidden', 'true');
 
-                this.snowfall(true);
+                this.snowfall(true, 70);
 
                 if (siteTimer)
                     clearTimeout(siteTimer);
@@ -835,7 +835,7 @@ export class SeasonalSpirit {
                     return;
                 this.showGreeting();
                 if (!this.reducedMotion())
-                    this.snowfall(true);
+                    this.snowfall(true, 70);
                 this.emit('easter-egg', { effect: 'secretSequence' });
             }
         };

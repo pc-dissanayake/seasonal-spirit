@@ -33,12 +33,12 @@
 .ss-toggle:hover, .ss-gift:hover, .ss-star:hover, .ss-globe:hover,
 .ss-sleigh-trigger:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(37,45,47,.13); }
 .ss-tree {
-  width: 112px; height: 146px; right: 14px; bottom: 54px;
+  width: 56px; height: 72px; right: 14px; bottom: 54px;
   border: 0; padding: 0; background: transparent;
-  filter: drop-shadow(0 6px 12px rgba(34, 42, 39, .14));
+  filter: drop-shadow(0 4px 8px rgba(34, 42, 39, .14));
   transition: transform 180ms ease, filter 180ms ease;
 }
-.ss-tree:hover { transform: translateY(-3px) scale(1.03); }
+.ss-tree:hover { transform: translateY(-2px) scale(1.06); }
 .ss-toggle { width: 27px; height: 27px; right: 16px; bottom: 16px; padding: 5px; opacity: .78; }
 .ss-toggle[aria-pressed="false"] { opacity: .55; filter: grayscale(.7); }
 .ss-gift { width: 41px; height: 41px; left: 19px; bottom: 20px; }
@@ -191,6 +191,50 @@
 @keyframes ss-tree-star-glow {
   0% { filter: drop-shadow(0 0 2px #ffd447); transform: scale(.96); }
   100% { filter: drop-shadow(0 0 8px #ffd447); transform: scale(1.06); }
+}
+.ss-tree-stage {
+  position: fixed; inset: 0; z-index: 5; pointer-events: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: radial-gradient(circle at 50% 45%, #111827 0%, #05070c 68%, #000 100%);
+  animation: ss-stage-in 600ms ease-out 1 both;
+}
+.ss-tree-stage-stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ss-tree-stage-star {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 6px #ffe066;
+  animation: ss-tree-twinkle 1.8s ease-in-out infinite alternate;
+}
+.ss-tree-stage-hero {
+  position: relative; width: min(360px, 68vw); height: min(468px, 68vh);
+  filter: drop-shadow(0 0 32px rgba(255, 212, 71, .22));
+  animation: ss-stage-tree-float 3.2s ease-in-out infinite alternate;
+}
+.ss-tree-stage-hero .ss-tree-light {
+  animation: ss-tree-twinkle 0.85s ease-in-out var(--ss-td, 0s) infinite alternate;
+}
+.ss-tree-stage-hero .ss-tree-star {
+  transform-origin: 60px 14px;
+  animation: ss-tree-star-glow 1.2s ease-in-out infinite alternate;
+}
+.ss-tree-stage-caption {
+  position: relative; margin: 0; padding: 0 24px; text-align: center;
+  color: #fef3c7; font-size: clamp(16px, 2.4vw, 22px); font-weight: 600;
+  text-shadow: 0 2px 14px rgba(255, 212, 71, .4);
+}
+.ss-tree-stage-close {
+  position: absolute; top: 18px; right: 20px; width: 38px; height: 38px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 50%;
+  background: rgba(255,255,255,.08); color: #fff; font-size: 24px !important;
+  line-height: 1; display: grid; place-items: center;
+}
+.ss-tree-stage-close:hover { background: rgba(255,255,255,.2); }
+@keyframes ss-stage-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes ss-stage-tree-float {
+  0% { transform: translateY(0) scale(.98); }
+  100% { transform: translateY(-8px) scale(1.02); }
 }
 .ss-countdown {
   position: fixed; top: 60px; right: 18px;

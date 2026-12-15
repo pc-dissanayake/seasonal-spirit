@@ -721,12 +721,98 @@ export class SeasonalSpirit {
     treeLights() {
         const tree = button(MESSAGES[this.options.locale].tree, 'ss-tree ss-fixed', 'tree');
         tree.setAttribute('aria-pressed', 'false');
+        let activeStage = null;
+        let nextTimer = null;
+        let hideTimer = null;
+
+        const closeStage = () => {
+            if (hideTimer) {
+                clearTimeout(hideTimer);
+                hideTimer = null;
+            }
+            if (activeStage) {
+                activeStage.remove();
+                activeStage = null;
+            }
+            tree.classList.remove('ss-tree-on');
+            tree.setAttribute('aria-pressed', 'false');
+        };
+
+        const openStage = () => {
+            if (!this.layer || this.reducedMotion() || activeStage)
+                return;
+            const stage = el('div', 'ss-tree-stage');
+            stage.setAttribute('role', 'dialog');
+            stage.setAttribute('aria-label', MESSAGES[this.options.locale].tree);
+
+            const close = el('button', 'ss-tree-stage-close');
+            close.type = 'button';
+            close.textContent = '×';
+            close.setAttribute('aria-label', MESSAGES[this.options.locale].close);
+            close.addEventListener('click', closeStage);
+
+            const stars = el('div', 'ss-tree-stage-stars');
+            stars.setAttribute('aria-hidden', 'true');
+            for (let i = 0; i < 28; i++) {
+                const s = el('span', 'ss-tree-stage-star');
+                s.style.left = `${(i * 31 + 7) % 98}%`;
+                s.style.top = `${(i * 23 + 5) % 85}%`;
+                s.style.animationDelay = `${-((i * 0.45) % 2.4).toFixed(2)}s`;
+                stars.append(s);
+            }
+
+            const hero = el('div', 'ss-tree-stage-hero');
+            hero.append(icon('tree'));
+
+            const caption = el('p', 'ss-tree-stage-caption');
+            caption.textContent = this.options.greeting || MESSAGES[this.options.locale].greeting;
+
+            stage.append(stars, close, hero, caption);
+            const onKey = (event) => {
+                if (event.key === 'Escape')
+                    closeStage();
+            };
+            document.addEventListener('keydown', onKey);
+            activeStage = this.append(stage);
+            tree.classList.add('ss-tree-on');
+            tree.setAttribute('aria-pressed', 'true');
+
+            const duration = 15000 + Math.round(Math.random() * 5000);
+            hideTimer = window.setTimeout(() => {
+                document.removeEventListener('keydown', onKey);
+                closeStage();
+            }, duration);
+            this.cleanup(() => {
+                document.removeEventListener('keydown', onKey);
+                closeStage();
+            });
+            this.emit('easter-egg', { effect: 'treeLights', active: true, duration });
+        };
+
         tree.addEventListener('click', () => {
             if (!this.canTrigger('treeLights'))
                 return;
-            const active = tree.classList.toggle('ss-tree-on');
-            tree.setAttribute('aria-pressed', String(active));
-            this.emit('easter-egg', { effect: 'treeLights', active });
+            if (activeStage) {
+                closeStage();
+                return;
+            }
+            openStage();
+        });
+
+        if (!this.reducedMotion()) {
+            const scheduleNext = (delay) => {
+                nextTimer = window.setTimeout(() => {
+                    openStage();
+                    scheduleNext(45000 + Math.round(Math.random() * 35000));
+                }, delay);
+            };
+            scheduleNext(12000 + Math.round(Math.random() * 15000));
+        }
+
+        this.cleanup(() => {
+            if (nextTimer)
+                clearTimeout(nextTimer);
+            closeStage();
         });
         this.append(tree);
     }

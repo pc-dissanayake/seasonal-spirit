@@ -190,10 +190,11 @@ const SVG = {
     ornament: `<svg viewBox="0 0 64 92" aria-hidden="true"><path d="M32 0v21" stroke="#d6b47b" stroke-width="2"/><rect x="26" y="19" width="12" height="10" rx="2" fill="#b89559"/><circle cx="32" cy="54" r="25" fill="#a72e3c"/><path d="M16 44c3-8 9-13 16-15" stroke="#e88e92" stroke-width="5" opacity=".7" stroke-linecap="round" fill="none"/><path d="M18 67c10 8 21 10 32 0" stroke="#d8aa63" stroke-width="2" fill="none" opacity=".7"/></svg>`,
     snowflake: `<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 3v30M3 18h30M7.4 7.4l21.2 21.2M28.6 7.4 7.4 28.6"/><path d="m13 8 5 4 5-4m-10 20 5-4 5 4M8 13l4 5-4 5m16-10-4 5 4 5"/></svg>`,
     star: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 4 8 18 20 2-15 14 4 20-17-10-17 10 4-20L4 24l20-2Z" fill="#e0ad4d" stroke="#b88230" stroke-width="2"/><path d="M32 13v30" stroke="#f8de9b" stroke-width="2"/></svg>`,
-    reindeer: `<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M27 45 12 18M27 36 6 29M61 45l15-27M61 36l21-7" stroke="#9c673f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M24 38c-4 4-8 11-7 23 0 20 13 31 28 31s28-11 28-31c1-12-3-19-7-23Z" fill="#b98255"/><path d="m22 50-13-7c-3 14 2 21 14 20m44-13 13-7c3 14-2 21-14 20" fill="#a86f46"/><ellipse cx="45" cy="73" rx="9" ry="7" fill="#c83a45"/><circle cx="34" cy="59" r="3" fill="#332921"/><circle cx="56" cy="59" r="3" fill="#332921"/></svg>`,
+    reindeer: `<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M27 42 12 16M27 34 6 27M61 42l15-26M61 34l21-7" stroke="#9c673f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M24 38c6-7 36-7 42 0 4 4 8 11 7 23 0 20-13 31-28 31s-28-11-28-31c-1-12 3-19 7-23Z" fill="#b98255"/><path d="m22 48-13-7c-3 14 2 21 14 20m44-13 13-7c3 14-2 21-14 20" fill="#a86f46"/><ellipse class="ss-reindeer-nose" cx="45" cy="71" rx="9" ry="7" fill="#c83a45"/><circle class="ss-reindeer-nose-shine" cx="42" cy="69" r="2.2" fill="#ffd6dc" opacity=".45"/><circle cx="34" cy="57" r="3" fill="#332921"/><circle cx="56" cy="57" r="3" fill="#332921"/></svg>`,
     globe: `<svg viewBox="0 0 64 74" aria-hidden="true"><circle cx="32" cy="30" r="27" fill="#e7f4fa" stroke="#8ab8c8" stroke-width="3"/><path d="M8 40 23 25l10 12 9-7 15 12" stroke="#92c0be" stroke-width="4" fill="none"/><circle cx="19" cy="20" r="3" fill="#fff"/><circle cx="43" cy="17" r="3" fill="#fff"/><circle cx="38" cy="44" r="2.5" fill="#fff"/><path d="M15 57h34l5 13H10Z" fill="#a12d40"/><path d="M12 67h40" stroke="#d5b061" stroke-width="3"/></svg>`,
     tree: `<svg viewBox="0 0 64 82" aria-hidden="true"><path d="M28 61h8v17h-8Z" fill="#95623c"/><path d="m32 4 21 29H42l17 26H5l17-26H11Z" fill="#237a58"/><circle class="ss-tree-light" cx="32" cy="22" r="3.5" fill="#f5dc72"/><circle class="ss-tree-light" cx="22" cy="41" r="3.5" fill="#f6a6ac"/><circle class="ss-tree-light" cx="40" cy="43" r="3.5" fill="#c9e5ff"/><circle class="ss-tree-light" cx="32" cy="55" r="3.5" fill="#f5dc72"/><path d="m32 1 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#dfb85f"/></svg>`,
-    sleigh: `<svg viewBox="0 0 130 65" aria-hidden="true"><path d="M28 39h75c-3 17-14 21-35 21H38Z" fill="#bd3647"/><path d="M17 49q3 14 19 14h72q8 0 9-10M15 55h98" stroke="#d8b15c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 38V19h36v19" fill="#c43b4d"/><path d="M55 17Q68 0 82 17" fill="#f8f1e3"/><circle cx="93" cy="24" r="8" fill="#f3e1cb"/><path d="M85 14 94 3l10 12" fill="#c43b4d"/><circle cx="105" cy="12" r="4" fill="#f7f0e4"/></svg>`
+    sleigh: `<svg viewBox="0 0 130 68" aria-hidden="true"><path d="M16 55h82c8 0 13-4 15-11" fill="none" stroke="#d8b15c" stroke-width="3.5" stroke-linecap="round"/><path d="M13 59h88c10 0 16-5 17-13" fill="none" stroke="#c89e47" stroke-width="2.5" stroke-linecap="round"/><path d="M35 48v7M62 48v7M88 48v7" stroke="#d8b15c" stroke-width="3" stroke-linecap="round"/><rect x="29" y="21" width="15" height="16" rx="2" fill="#237a58"/><path d="M36 21v16M29 29h15" stroke="#dfb85f" stroke-width="2"/><rect x="42" y="24" width="12" height="13" rx="2" fill="#dfb85f"/><path d="M24 34c4 12 12 16 26 16h38c10 0 18-5 21-15-6 3-13 4-20 4H52c-10 0-18-3-28-5Z" fill="#bd3647"/><path d="M24 34c10 2 18 5 28 5h37c7 0 14-1 20-4" fill="none" stroke="#d8b15c" stroke-width="2.5" stroke-linecap="round"/><path d="M68 38c0-9 5-14 13-14s13 5 13 14Z" fill="#c43b4d"/><circle cx="81" cy="19" r="7" fill="#f3e1cb"/><path d="M74 21c1 6 5 8 7 8s6-2 7-8c-2 2-5 3-7 3s-5-1-7-3Z" fill="#f8f1e3"/><path d="M74 16c1-6 6-10 11-11l5 7-16 4Z" fill="#c43b4d"/><rect x="73" y="14" width="16" height="3.5" rx="1.7" fill="#f8f1e3"/><circle cx="91" cy="12" r="3" fill="#f8f1e3"/></svg>`,
+    sleighFlying: `<svg viewBox="0 0 210 74" aria-hidden="true"><g opacity=".75"><circle cx="10" cy="48" r="2" fill="#f5dc72"/><circle cx="20" cy="42" r="1.5" fill="#fff"/><circle cx="28" cy="52" r="2.2" fill="#f5dc72"/><circle cx="36" cy="45" r="1.4" fill="#c9e5ff"/></g><path d="M38 59h78c8 0 13-4 15-11" fill="none" stroke="#d8b15c" stroke-width="3.5" stroke-linecap="round"/><path d="M35 63h84c10 0 16-5 17-13" fill="none" stroke="#c89e47" stroke-width="2.5" stroke-linecap="round"/><path d="M55 52v7M82 52v7M106 52v7" stroke="#d8b15c" stroke-width="3" stroke-linecap="round"/><rect x="49" y="25" width="15" height="16" rx="2" fill="#237a58"/><path d="M56 25v16M49 33h15" stroke="#dfb85f" stroke-width="2"/><rect x="62" y="28" width="12" height="13" rx="2" fill="#dfb85f"/><path d="M44 38c4 12 12 16 26 16h38c10 0 18-5 21-15-6 3-13 4-20 4H72c-10 0-18-3-28-5Z" fill="#bd3647"/><path d="M44 38c10 2 18 5 28 5h37c7 0 14-1 20-4" fill="none" stroke="#d8b15c" stroke-width="2.5" stroke-linecap="round"/><path d="M88 42c0-9 5-14 13-14s13 5 13 14Z" fill="#c43b4d"/><circle cx="101" cy="23" r="7" fill="#f3e1cb"/><path d="M94 25c1 6 5 8 7 8s6-2 7-8c-2 2-5 3-7 3s-5-1-7-3Z" fill="#f8f1e3"/><path d="M94 20c1-6 6-10 11-11l5 7-16 4Z" fill="#c43b4d"/><rect x="93" y="18" width="16" height="3.5" rx="1.7" fill="#f8f1e3"/><circle cx="111" cy="16" r="3" fill="#f8f1e3"/><path d="M113 38q28 4 56-9" fill="none" stroke="#d8b15c" stroke-width="1.6" stroke-dasharray="3 2"/><g fill="#8c5a37"><ellipse cx="166" cy="40" rx="14" ry="8"/><path d="M153 43l-7 13M160 46l-3 12M173 46l5 12M178 42l10 11" stroke="#8c5a37" stroke-width="3" stroke-linecap="round"/><path d="M174 36l6-12 7 2-4 12Z"/><ellipse cx="183" cy="25" rx="7" ry="5.5"/><path d="M180 20l-4-9m4 9 3-8m-3 5-5-2m11 6-2-9m2 9 4-7" stroke="#6d4428" stroke-width="2" stroke-linecap="round" fill="none"/></g><circle cx="152" cy="39" r="3" fill="#f8f1e3"/><circle cx="190" cy="25" r="3" fill="#d93848"/><rect x="176" y="30" width="8" height="3" rx="1.5" fill="#bd3647"/></svg>`
 };
 function icon(name) {
     const element = document.createElement('span');
@@ -409,7 +410,7 @@ export class SeasonalSpirit {
         this.layer.dataset.intensity = options.intensity;
         this.layer.dataset.motion = this.reducedMotion() ? 'reduced' : 'normal';
         if (options.accessibility.allowUserDisable) {
-            const toggle = button(enabled ? messages.hide : messages.show, 'ss-toggle', 'snowflake');
+            const toggle = button(enabled ? messages.hide : messages.show, 'ss-toggle ss-fixed', 'snowflake');
             toggle.setAttribute('aria-pressed', String(enabled));
             toggle.addEventListener('click', () => this.setEnabled(!this.getEnabled()));
             this.append(toggle);
@@ -452,14 +453,25 @@ export class SeasonalSpirit {
     snowfall(burst = false) {
         const layer = this.append(el('div', `ss-snow ${burst ? 'ss-snow-burst' : ''}`));
         layer.setAttribute('aria-hidden', 'true');
-        const count = burst ? 16 : ({ low: 8, medium: 15, high: 25 }[this.options.intensity]);
+        const glyphs = ['❄', '❅', '❆', '✻', '✼', '✧', '•'];
+        const sizes = [
+            { px: 7, cls: 'ss-flake-xs', drift: 14, durOffset: 5 },
+            { px: 10, cls: 'ss-flake-sm', drift: -18, durOffset: 3 },
+            { px: 14, cls: 'ss-flake-md', drift: 26, durOffset: 1 },
+            { px: 19, cls: 'ss-flake-lg', drift: -32, durOffset: -1 },
+            { px: 24, cls: 'ss-flake-xl', drift: 38, durOffset: -3 },
+        ];
+        const count = burst ? 20 : ({ low: 14, medium: 24, high: 36 }[this.options.intensity]);
         for (let i = 0; i < count; i++) {
-            const flake = el('span', 'ss-flake');
-            flake.textContent = '✧';
+            const tier = sizes[(i * 3 + (i >> 1)) % sizes.length];
+            const flake = el('span', `ss-flake ${tier.cls}`);
+            flake.textContent = glyphs[(i * 5 + (i % 3)) % glyphs.length];
             flake.style.left = `${(i * 37 + 13) % 97}%`;
             flake.style.animationDelay = burst ? `${i * 0.05}s` : `${-((i * 3.7) % 17)}s`;
-            flake.style.animationDuration = `${burst ? 2 + i % 2 : 12 + (i % 6) * 3}s`;
-            flake.style.fontSize = `${9 + i % 8}px`;
+            const baseDur = burst ? 2 + (i % 2) : Math.max(8, 13 + (i % 6) * 2 + tier.durOffset);
+            flake.style.animationDuration = `${baseDur}s`;
+            flake.style.fontSize = `${tier.px + (i % 3)}px`;
+            flake.style.setProperty('--ss-drift', `${tier.drift}px`);
             layer.append(flake);
         }
         if (burst) {
@@ -514,11 +526,14 @@ export class SeasonalSpirit {
         }
     }
     reindeerPeek() {
-        const deer = this.append(el('span', 'ss-reindeer'));
-        deer.setAttribute('aria-hidden', 'true');
-        deer.append(icon('reindeer'));
-        const timer = window.setTimeout(() => deer.remove(), 8500);
-        this.cleanup(() => clearTimeout(timer));
+        const deer = button('Toggle Rudolph red nose', 'ss-reindeer', 'reindeer');
+        deer.setAttribute('aria-pressed', 'false');
+        deer.addEventListener('click', () => {
+            const lit = deer.classList.toggle('ss-reindeer-lit');
+            deer.setAttribute('aria-pressed', String(lit));
+            this.emit('easter-egg', { effect: 'reindeerPeek', lit });
+        });
+        this.append(deer);
     }
     festiveLights() {
         const anchor = this.anchor(this.options.anchors.header);
@@ -526,8 +541,12 @@ export class SeasonalSpirit {
             return;
         const lights = this.append(el('span', 'ss-lights ss-fixed'));
         lights.setAttribute('aria-hidden', 'true');
-        for (let n = 0; n < 16; n++) {
+        const count = 26;
+        for (let n = 0; n < count; n++) {
             const bulb = el('i', 'ss-bulb');
+            const drop = Math.round(Math.sin(((n % 6) / 5) * Math.PI) * 7);
+            bulb.style.setProperty('--ss-drop', `${drop}px`);
+            bulb.style.animationDelay = `${-((n * 0.42) % 3.6).toFixed(2)}s`;
             lights.append(bulb);
         }
         const place = () => {
@@ -563,11 +582,36 @@ export class SeasonalSpirit {
     }
     snowGlobe() {
         const globe = button(MESSAGES[this.options.locale].globe, 'ss-globe ss-fixed', 'globe');
+        let siteTimer = null;
         globe.addEventListener('click', () => {
             if (!this.reducedMotion()) {
                 globe.classList.remove('ss-shake');
                 void globe.offsetWidth;
                 globe.classList.add('ss-shake');
+
+                const target = document.getElementById('app') || document.body;
+                target.classList.remove('ss-site-shake');
+                void target.offsetWidth;
+                target.classList.add('ss-site-shake');
+
+                const veil = this.append(el('div', 'ss-globe-veil'));
+                veil.setAttribute('aria-hidden', 'true');
+
+                this.snowfall(true);
+
+                if (siteTimer)
+                    clearTimeout(siteTimer);
+                siteTimer = window.setTimeout(() => {
+                    target.classList.remove('ss-site-shake');
+                    veil.remove();
+                    siteTimer = null;
+                }, 1600);
+                this.cleanup(() => {
+                    target.classList.remove('ss-site-shake');
+                    veil.remove();
+                    if (siteTimer)
+                        clearTimeout(siteTimer);
+                });
             }
             this.emit('easter-egg', { effect: 'snowGlobe' });
         });
@@ -585,7 +629,7 @@ export class SeasonalSpirit {
             if (!this.reducedMotion()) {
                 const sleigh = this.append(el('div', 'ss-flying-sleigh'));
                 sleigh.setAttribute('aria-hidden', 'true');
-                sleigh.append(icon('sleigh'));
+                sleigh.append(icon('sleighFlying'));
                 const timer = window.setTimeout(() => sleigh.remove(), 6500);
                 this.cleanup(() => clearTimeout(timer));
             }

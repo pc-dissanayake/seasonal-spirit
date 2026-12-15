@@ -62,7 +62,7 @@ Individual effects can be toggled under `defaults.effects` (or overridden per pr
 | `snowGlobe` | Bottom-left snow globe; click to shake the page with a frosty vignette and snowfall burst |
 | `sleigh` | Animated 3-reindeer flying sleigh with waving Santa & stardust at random intervals; click once to pause and show `"Ho Ho Ho!"` |
 | `sleighTrigger` | Optional top-right test button to launch the flying sleigh on demand |
-| `treeLights` | Compact corner Christmas tree with a random 15–20s full-page starry night tree showcase (also opens on click, dismissible via `×` or `Esc`) |
+| `treeLights` | Compact corner Christmas tree; click to open a 15–20s full-page starry night tree showcase (dismissible via `×` or `Esc`) |
 | `hiddenGift` | Bottom-left gift button (or `[data-seasonal-anchor="gift"]`) that opens a holiday greeting |
 | `cornerOrnament` | Hanging ornament in the top-right corner |
 | `starSparkle` | Bottom-right star button that sparkles and opens the greeting |

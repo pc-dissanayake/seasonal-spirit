@@ -737,7 +737,6 @@ export class SeasonalSpirit {
         const tree = button(MESSAGES[this.options.locale].tree, 'ss-tree ss-fixed', 'tree');
         tree.setAttribute('aria-pressed', 'false');
         let activeStage = null;
-        let nextTimer = null;
         let hideTimer = null;
 
         const closeStage = () => {
@@ -814,19 +813,7 @@ export class SeasonalSpirit {
             openStage();
         });
 
-        if (!this.reducedMotion()) {
-            const scheduleNext = (delay) => {
-                nextTimer = window.setTimeout(() => {
-                    openStage();
-                    scheduleNext(45000 + Math.round(Math.random() * 35000));
-                }, delay);
-            };
-            scheduleNext(12000 + Math.round(Math.random() * 15000));
-        }
-
         this.cleanup(() => {
-            if (nextTimer)
-                clearTimeout(nextTimer);
             closeStage();
         });
         this.append(tree);

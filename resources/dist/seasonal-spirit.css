@@ -331,7 +331,10 @@
   100% { opacity: 1; transform: translateX(-6px) scale(1.25); }
 }
 @media (max-width: 640px) {
-  .ss-lights, .ss-countdown, .ss-ornament, .ss-reindeer, .ss-sleigh-trigger { display: none; }
+  .ss-lights, .ss-countdown, .ss-ornament, .ss-reindeer { display: none; }
+  .ss-sleigh-trigger { top: 12px; right: 12px; }
+  .ss-flying-sleigh { width: 220px; height: 68px; left: -230px; }
+  .ss-sleigh-bubble { top: -18px; left: 24px; font-size: 12px; padding: 4px 9px; z-index: 2; }
   .ss-gift { width: 37px; height: 37px; left: 12px; bottom: 12px; }
   .ss-toggle { bottom: 12px; right: 12px; }
   .ss-star { bottom: 12px; right: 51px; }

@@ -685,7 +685,7 @@ export class SeasonalSpirit {
                 }, ms);
             };
             const launchedAt = Date.now();
-            sleigh.addEventListener('click', () => {
+            const onSpeak = () => {
                 if (spoken || !this.canTrigger('sleigh'))
                     return;
                 spoken = true;
@@ -702,7 +702,9 @@ export class SeasonalSpirit {
                     sleigh.classList.remove('ss-sleigh-paused');
                 }, 2200);
                 this.emit('easter-egg', { effect: 'sleigh', speech: 'Ho Ho Ho!' });
-            });
+            };
+            sleigh.addEventListener('pointerdown', onSpeak);
+            sleigh.addEventListener('click', onSpeak);
             activeSleigh = this.append(sleigh);
             scheduleRemove(9000);
             this.cleanup(() => {

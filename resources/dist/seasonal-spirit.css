@@ -19,7 +19,7 @@
 .ss-layer button:focus-visible { outline: 2px solid #1d70b8; outline-offset: 3px; }
 .ss-art, .ss-art svg { display: block; width: 100%; height: 100%; }
 .ss-fixed { position: fixed; pointer-events: auto; }
-.ss-toggle, .ss-gift, .ss-star, .ss-globe, .ss-tree, .ss-sleigh-trigger {
+.ss-toggle, .ss-gift, .ss-star, .ss-globe, .ss-sleigh-trigger {
   border: 1px solid rgba(101, 90, 72, .12);
   background: rgba(255, 253, 248, .94);
   color: #739ca6;
@@ -31,7 +31,14 @@
   transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
 }
 .ss-toggle:hover, .ss-gift:hover, .ss-star:hover, .ss-globe:hover,
-.ss-tree:hover, .ss-sleigh-trigger:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(37,45,47,.13); }
+.ss-sleigh-trigger:hover { transform: translateY(-2px); box-shadow: 0 5px 16px rgba(37,45,47,.13); }
+.ss-tree {
+  width: 112px; height: 146px; right: 14px; bottom: 54px;
+  border: 0; padding: 0; background: transparent;
+  filter: drop-shadow(0 6px 12px rgba(34, 42, 39, .14));
+  transition: transform 180ms ease, filter 180ms ease;
+}
+.ss-tree:hover { transform: translateY(-3px) scale(1.03); }
 .ss-toggle { width: 27px; height: 27px; right: 16px; bottom: 16px; padding: 5px; opacity: .78; }
 .ss-toggle[aria-pressed="false"] { opacity: .55; filter: grayscale(.7); }
 .ss-gift { width: 41px; height: 41px; left: 19px; bottom: 20px; }
@@ -42,7 +49,6 @@
 .ss-star { width: 33px; height: 33px; bottom: 20px; right: 57px; }
 .ss-star .ss-art { width: 21px; height: 21px; }
 .ss-globe { width: 44px; height: 48px; left: 18px; bottom: 74px; }
-.ss-tree { width: 43px; height: 50px; right: 20px; bottom: 112px; }
 .ss-sleigh-trigger { width: 53px; height: 32px; top: 18px; right: 67px; border-radius: 24px; }
 .ss-sleigh-trigger .ss-art { width: 42px; }
 .ss-greeting {
@@ -168,8 +174,24 @@
   18% { opacity: 1; }
   100% { opacity: 0; }
 }
-.ss-tree .ss-tree-light { opacity: .27; transition: opacity 180ms ease; }
-.ss-tree.ss-tree-on .ss-tree-light { opacity: 1; }
+.ss-tree .ss-tree-light {
+  animation: ss-tree-twinkle 1.6s ease-in-out var(--ss-td, 0s) infinite alternate;
+}
+.ss-tree .ss-tree-star {
+  transform-origin: 60px 14px;
+  animation: ss-tree-star-glow 2.2s ease-in-out infinite alternate;
+}
+.ss-tree.ss-tree-on .ss-tree-light {
+  animation-duration: 0.65s;
+}
+@keyframes ss-tree-twinkle {
+  0% { opacity: .28; filter: none; }
+  100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor) brightness(1.25); }
+}
+@keyframes ss-tree-star-glow {
+  0% { filter: drop-shadow(0 0 2px #ffd447); transform: scale(.96); }
+  100% { filter: drop-shadow(0 0 8px #ffd447); transform: scale(1.06); }
+}
 .ss-countdown {
   position: fixed; top: 60px; right: 18px;
   border-radius: 20px; padding: 6px 11px;

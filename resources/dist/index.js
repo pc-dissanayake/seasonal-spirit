@@ -57,7 +57,17 @@ const DEFAULTS = {
     excludeRoutes: ['/payments/*', '/patients/*', '/applications/*'],
     accessibility: { respectReducedMotion: true, allowUserDisable: true },
     preferences: { storage: 'local', key: 'seasonal-spirit:enabled' },
-    secret: { sequence: 'jingle' }
+    secret: { sequence: 'jingle' },
+    rateLimits: {
+        toggle: 300,
+        hiddenGift: 500,
+        reindeerPeek: 400,
+        starSparkle: 800,
+        snowGlobe: 2500,
+        sleigh: 6500,
+        treeLights: 400,
+        secretSequence: 4000
+    }
 };
 const MESSAGES = {
     en: { greeting: 'Wishing you a peaceful and joyful holiday season!',
@@ -179,6 +189,7 @@ export function resolveOptions(options = {}) {
         accessibility: { ...DEFAULTS.accessibility, ...options.accessibility },
         preferences: { ...DEFAULTS.preferences, ...options.preferences },
         secret: { ...DEFAULTS.secret, ...options.secret },
+        rateLimits: { ...DEFAULTS.rateLimits, ...options.rateLimits },
         includeRoutes: options.includeRoutes ?? [...DEFAULTS.includeRoutes],
         excludeRoutes: options.excludeRoutes ?? [...DEFAULTS.excludeRoutes]
     };
@@ -238,6 +249,7 @@ export class SeasonalSpirit {
         this.mounted = false;
         this.greetingCleanup = null;
         this.seasonTimer = null;
+        this.lastTriggered = new Map();
         this.reRender = () => { this.render(); };
         this.onVisibilityChange = () => {
             if (!document.hidden)
@@ -248,6 +260,17 @@ export class SeasonalSpirit {
     }
     getConfig() { return resolveOptions(this.source); }
     getEnabled() { return this.userEnabled ?? this.options.enabled; }
+    canTrigger(key) {
+        const cooldown = Number(this.options.rateLimits?.[key] ?? 0);
+        if (cooldown <= 0)
+            return true;
+        const now = Date.now();
+        const last = this.lastTriggered.get(key) ?? -Infinity;
+        if (now - last < cooldown)
+            return false;
+        this.lastTriggered.set(key, now);
+        return true;
+    }
     mount() {
         if (this.mounted || typeof window === 'undefined' || typeof document === 'undefined')
             return this;
@@ -412,7 +435,11 @@ export class SeasonalSpirit {
         if (options.accessibility.allowUserDisable) {
             const toggle = button(enabled ? messages.hide : messages.show, 'ss-toggle ss-fixed', 'snowflake');
             toggle.setAttribute('aria-pressed', String(enabled));
-            toggle.addEventListener('click', () => this.setEnabled(!this.getEnabled()));
+            toggle.addEventListener('click', () => {
+                if (!this.canTrigger('toggle'))
+                    return;
+                this.setEnabled(!this.getEnabled());
+            });
             this.append(toggle);
         }
         if (!enabled)
@@ -517,7 +544,11 @@ export class SeasonalSpirit {
     }
     hiddenGift() {
         const gift = button(MESSAGES[this.options.locale].gift, 'ss-gift ss-fixed', 'gift');
-        gift.addEventListener('click', () => this.showGreeting(gift));
+        gift.addEventListener('click', () => {
+            if (!this.canTrigger('hiddenGift'))
+                return;
+            this.showGreeting(gift);
+        });
         this.append(gift);
         const target = this.anchor(this.options.anchors.gift);
         if (target) {
@@ -529,6 +560,8 @@ export class SeasonalSpirit {
         const deer = button('Toggle Rudolph red nose', 'ss-reindeer', 'reindeer');
         deer.setAttribute('aria-pressed', 'false');
         deer.addEventListener('click', () => {
+            if (!this.canTrigger('reindeerPeek'))
+                return;
             const lit = deer.classList.toggle('ss-reindeer-lit');
             deer.setAttribute('aria-pressed', String(lit));
             this.emit('easter-egg', { effect: 'reindeerPeek', lit });
@@ -569,6 +602,8 @@ export class SeasonalSpirit {
     starSparkle() {
         const star = button(MESSAGES[this.options.locale].star, 'ss-star ss-fixed', 'star');
         star.addEventListener('click', () => {
+            if (!this.canTrigger('starSparkle'))
+                return;
             if (!this.reducedMotion()) {
                 star.classList.remove('ss-activated');
                 // Force restart for successive intentional clicks, without layout shifts.
@@ -584,6 +619,8 @@ export class SeasonalSpirit {
         const globe = button(MESSAGES[this.options.locale].globe, 'ss-globe ss-fixed', 'globe');
         let siteTimer = null;
         globe.addEventListener('click', () => {
+            if (!this.canTrigger('snowGlobe'))
+                return;
             if (!this.reducedMotion()) {
                 globe.classList.remove('ss-shake');
                 void globe.offsetWidth;
@@ -626,6 +663,8 @@ export class SeasonalSpirit {
     sleigh() {
         const trigger = button(MESSAGES[this.options.locale].sleigh, 'ss-sleigh-trigger ss-fixed', 'sleigh');
         trigger.addEventListener('click', () => {
+            if (!this.canTrigger('sleigh'))
+                return;
             if (!this.reducedMotion()) {
                 const sleigh = this.append(el('div', 'ss-flying-sleigh'));
                 sleigh.setAttribute('aria-hidden', 'true');
@@ -641,6 +680,8 @@ export class SeasonalSpirit {
         const tree = button(MESSAGES[this.options.locale].tree, 'ss-tree ss-fixed', 'tree');
         tree.setAttribute('aria-pressed', 'false');
         tree.addEventListener('click', () => {
+            if (!this.canTrigger('treeLights'))
+                return;
             const active = tree.classList.toggle('ss-tree-on');
             tree.setAttribute('aria-pressed', String(active));
             this.emit('easter-egg', { effect: 'treeLights', active });
@@ -660,6 +701,8 @@ export class SeasonalSpirit {
             pressed = (pressed + event.key.toLowerCase()).slice(-sequence.length);
             if (pressed === sequence) {
                 pressed = '';
+                if (!this.canTrigger('secretSequence'))
+                    return;
                 this.showGreeting();
                 if (!this.reducedMotion())
                     this.snowfall(true);

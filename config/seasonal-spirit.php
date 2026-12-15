@@ -25,6 +25,17 @@ return [
             'storage' => 'local',
             'key' => 'seasonal-spirit:enabled',
         ],
+        // Cooldown in milliseconds per interactive gimmick (0 disables rate limiting).
+        'rateLimits' => [
+            'toggle' => 300,
+            'hiddenGift' => 500,
+            'reindeerPeek' => 400,
+            'starSparkle' => 800,
+            'snowGlobe' => 2500,
+            'sleigh' => 6500,
+            'treeLights' => 400,
+            'secretSequence' => 4000,
+        ],
     ],
     'presets' => [
         'public' => [],
